@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>서진의 페이지 · 디지털 문구점 | 노션 템플릿 &amp; 디지털 굿즈</title>
-  <meta name="description" content="스무 살의 하루를 다정하게 정리하는 노션 템플릿 &amp; 디지털 굿즈. 서진의 페이지 디지털 문구점에서 30종의 노션 템플릿을 만나보세요. 시즌 1은 12월 14일까지 무료 배포 중!">
+  <meta name="description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 &amp; 디지털 굿즈. 서진의 페이지 디지털 문구점에서 노션 템플릿을 만나보세요. 시즌 1은 12월 14일까지 무료 배포 중!">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="서진의 페이지 · 디지털 문구점">
-  <meta property="og:description" content="스무 살의 하루를 다정하게 정리하는 노션 템플릿 & 디지털 굿즈 — 30종의 노션 템플릿, 시즌 1은 12월 14일까지 무료.">
+  <meta property="og:description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 & 디지털 굿즈 — 시즌 1은 12월 14일까지 무료.">
   <meta property="og:image" content="assets/cards/03.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235F7464'/%3E%3Cpath d='M9 21c4 2 10 2 14-1M10 12h12M10 16h8' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -27,7 +27,8 @@
       </a>
 
       <nav class="nav" aria-label="주요 메뉴">
-        <a href="#catalog">템플릿 30</a>
+        <a href="#catalog">템플릿</a>
+        <a href="#bundles" id="nav-bundles" hidden>모음집</a>
         <a href="#how">받는 방법</a>
         <a href="#coming-soon">Coming Soon</a>
       </nav>
@@ -49,7 +50,7 @@
 
           <h1 class="hero__title">서진의 페이지<br>디지털 <em>문구점</em></h1>
 
-          <p class="hero__sub">스무 살의 하루를 다정하게 정리하는<br class="br-mob"> 노션 템플릿 &amp; 디지털 굿즈</p>
+          <p class="hero__sub">하루를 조금 더 편하고 다정하게 정리하는<br class="br-mob"> 노션 템플릿 &amp; 디지털 굿즈</p>
 
           <p class="promo" id="promo">
             <span class="promo__gift" aria-hidden="true">🎁</span>
@@ -70,16 +71,16 @@
 
           <dl class="hero__stats">
             <div class="stat">
-              <dt class="stat__label">노션 템플릿</dt>
-              <dd class="stat__num">30<span>종</span></dd>
+              <dt class="stat__label">지금 공개 중</dt>
+              <dd class="stat__num" id="stat-live">4<span>종</span></dd>
             </div>
             <div class="stat">
-              <dt class="stat__label">시즌</dt>
-              <dd class="stat__num">3<span>개</span></dd>
+              <dt class="stat__label">매일 17·18시 오픈</dt>
+              <dd class="stat__num">2<span>편</span></dd>
             </div>
             <div class="stat">
-              <dt class="stat__label">무료 배포</dt>
-              <dd class="stat__num">10<span>종</span></dd>
+              <dt class="stat__label">시즌 1 무료 배포</dt>
+              <dd class="stat__num" id="stat-free">무료<span>~12/14</span></dd>
             </div>
           </dl>
         </div>
@@ -121,18 +122,19 @@
             <h2 class="section__title">문구점 진열대</h2>
           </div>
           <p class="section__desc">
-            지금 포스타입에서 만날 수 있는 <strong>30종</strong>의 노션 템플릿.<br>
-            시즌 1은 <strong>12월 14일까지 무료</strong>로 받아갈 수 있어요.
+            지금 문구점에 <strong id="open-count">4종</strong>이 열려 있어요.<br>
+            <span id="next-open">다음 템플릿은 12월 2일(수) 17:00에 열려요.</span>
           </p>
         </div>
 
         <div class="toolbar" id="toolbar">
           <div class="toolbar__inner">
             <div class="tabs" role="group" aria-label="템플릿 카테고리">
-              <button class="tab is-active" aria-pressed="true" data-tab="all">전체 <span class="tab__count">(30)</span></button>
-              <button class="tab" aria-pressed="false" data-tab="s1">시즌 1 · 무료 <span class="tab__count">(~12/14)</span></button>
-              <button class="tab" aria-pressed="false" data-tab="s2">시즌 2 · 라이프 <span class="tab__count">(800원)</span></button>
-              <button class="tab" aria-pressed="false" data-tab="s3">시즌 3 · 커리어·살림 <span class="tab__count">(1,000원)</span></button>
+              <button class="tab is-active" aria-pressed="true" data-tab="all">전체 <span class="tab__count" id="tab-count-all">(4)</span></button>
+              <button class="tab" aria-pressed="false" data-tab="s1" data-season="1"><span id="tab-s1-label">시즌 1 · 무료</span> <span class="tab__count" id="tab-count-s1">(4/10)</span></button>
+              <button class="tab" aria-pressed="false" data-tab="s2" data-season="2" hidden>시즌 2 · 라이프 <span class="tab__count">(800원)</span></button>
+              <button class="tab" aria-pressed="false" data-tab="s3" data-season="3" hidden>시즌 3 · 커리어·살림 <span class="tab__count">(1,000원)</span></button>
+              <button class="tab" data-tab="bundles" id="tab-bundles" hidden>모음집 <span class="tab__count">(4)</span></button>
               <button class="tab tab--soon" data-tab="soon">
                 Coming Soon
                 <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -150,7 +152,7 @@
         </div>
 
         <div class="results">
-          <p class="results__count" id="results-count" aria-live="polite">전체 30개 템플릿</p>
+          <p class="results__count" id="results-count" aria-live="polite">전체 4개 템플릿</p>
           <p class="results__hint">카드를 누르면 미리보기가 열려요</p>
         </div>
 
@@ -162,6 +164,29 @@
           <p class="empty__desc">다른 키워드로 찾아보거나 전체 목록을 다시 볼까요?</p>
           <button class="btn btn--ghost btn--sm" id="empty-reset" type="button">전체 보기</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ── BUNDLES ──────────────────────────────────── -->
+    <section class="bundles" id="bundles" aria-labelledby="bundles-title" hidden>
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Bundles</p>
+            <h2 class="section__title" id="bundles-title">한 번에 모아서 받기</h2>
+          </div>
+          <p class="section__desc">
+            시즌을 통째로 담은 <strong>모음집 4종</strong>.<br>
+            낱개로 받는 것보다 조금 더 저렴해요.
+          </p>
+        </div>
+
+        <div class="bundle-grid" id="bundle-grid"></div>
+
+        <p class="bundles__note">
+          모음집은 그 시즌 템플릿을 한 번에 담아, 낱개 가격을 합친 것보다 저렴해요.<br class="br-mob">
+          포스타입 글 발행과 함께 열려요.
+        </p>
       </div>
     </section>
 
@@ -178,7 +203,7 @@
           <li class="step">
             <span class="step__num">01</span>
             <h3 class="step__title">끌리는 템플릿 고르기</h3>
-            <p class="step__desc">카드를 눌러 미리보기와 가격을 확인해요.</p>
+            <p class="step__desc">지금 열려 있는 카드를 눌러 미리보기와 가격을 확인해요. 매일 17시·18시에 두 편씩 새로 열려요.</p>
           </li>
           <li class="step">
             <span class="step__num">02</span>
@@ -200,27 +225,47 @@
         <div class="coming__head">
           <p class="eyebrow eyebrow--light">Next in the shop</p>
           <h2 class="coming__title">곧 나와요</h2>
-          <p class="coming__desc">문구점에 새로 들어올 디지털 굿즈를 준비하고 있어요.</p>
+          <p class="coming__desc">노션 템플릿부터 카톡 테마, 자동 가계부, 전자책까지 — 다음에 문구점에 들어올 것들이에요.</p>
         </div>
 
         <div class="coming__grid">
           <article class="soon">
+            <span class="soon__icon" aria-hidden="true">🗂</span>
+            <div class="soon__body">
+              <span class="soon__tag">Notion · Season 2·3</span>
+              <h3>시즌 2·3 노션 템플릿 &amp; 모음집 합본</h3>
+              <p>라이프 시즌 2(800원)·커리어·살림 시즌 3(1,000원)가 매일 두 편씩 열리고, 12월 16~17일에는 시즌별 모음집과 전 시즌 올인원(최대 35% 할인)이 나와요.</p>
+              <span class="soon__date">12월 5일~17일 순차 오픈</span>
+            </div>
+          </article>
+
+          <article class="soon">
             <span class="soon__icon" aria-hidden="true">🎨</span>
             <div class="soon__body">
-              <span class="soon__tag">KakaoTalk Theme</span>
-              <h3>쪼꼬미 손그림 카톡 테마 (.ktheme)</h3>
-              <p>손으로 그린 쪼꼬미 친구들을 카톡 배경과 말풍선에 담았어요.</p>
+              <span class="soon__tag">KakaoTalk · Wallpaper</span>
+              <h3>쪼꼬미 손그림 카톡 테마 &amp; 배경화면</h3>
+              <p>손으로 그린 쪼꼬미 친구들을 카톡 테마·아이폰/삼성 배경화면·스티커팩에 담아요.</p>
               <span class="soon__date">12월 18일 오픈 예정</span>
             </div>
           </article>
 
           <article class="soon">
-            <span class="soon__icon" aria-hidden="true">📱</span>
+            <span class="soon__icon" aria-hidden="true">📊</span>
             <div class="soon__body">
-              <span class="soon__tag">GoodNotes · Planner</span>
-              <h3>2027 굿노트 다이어리 &amp; 속지</h3>
-              <p>월간·주간 다이어리와 함께 쓰는 속지를 한 세트로 준비 중이에요.</p>
-              <span class="soon__date">1월 오픈 예정</span>
+              <span class="soon__tag">Google Sheets · PDF</span>
+              <h3>구글 시트 자동 가계부 &amp; 문답지 PDF</h3>
+              <p>쓰면 자동으로 집계되는 가계부와 커플·백문백답·친구·부모님 문답지를 준비 중이에요.</p>
+              <span class="soon__date">연말~1월 초 오픈 예정</span>
+            </div>
+          </article>
+
+          <article class="soon">
+            <span class="soon__icon" aria-hidden="true">📔</span>
+            <div class="soon__body">
+              <span class="soon__tag">GoodNotes · E-book</span>
+              <h3>2027 굿노트 다이어리·속지 &amp; 전자책</h3>
+              <p>2027 다이어리·속지·플래너와 함께, 사회복지 실습·학점은행제 실전 전자책을 준비하고 있어요.</p>
+              <span class="soon__date">1월 이후 순차 오픈</span>
             </div>
           </article>
         </div>
@@ -234,7 +279,7 @@
       <div class="footer__brand">
         <span class="footer__mark" aria-hidden="true">서</span>
         <p class="footer__name">서진의 페이지</p>
-        <p class="footer__tag">스무 살의 하루를 다정하게 정리하는<br>노션 템플릿과 디지털 굿즈를 만들어요.</p>
+        <p class="footer__tag">다른 사람들이 조금 더 편했으면 좋겠습니다.</p>
       </div>
 
       <nav class="footer__links" aria-label="서진의 페이지 채널">

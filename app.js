@@ -9,6 +9,19 @@
   const FREE_END = Date.UTC(2026, 11, 14, 14, 59, 59);
   const FREE_END_DAY = '2026-12-14';
 
+  /* ── 템플릿 공개 시각 ─────────────────────────────────────────
+     포스타입 예약 발행: 2026-11-30 ~ 12-14, 매일 17:00 · 18:00 두 편씩.
+     1·2번만 11-30에 15시·16시로 당겨 올렸다.
+     공개 시각이 지나지 않은 템플릿은 진열대에 그리지 않는다(구매 불가 링크 방지). */
+  const KST_DAY0 = Date.UTC(2026, 10, 30, 0, 0, 0) - 9 * 3600000; // 2026-11-30 00:00 KST
+  const PUBLISH_OVERRIDE = {
+    1: '2026-11-30T14:55:00+09:00',
+    2: '2026-11-30T16:00:00+09:00',
+  };
+  const publishAt = (no) => PUBLISH_OVERRIDE[no]
+    ? Date.parse(PUBLISH_OVERRIDE[no])
+    : KST_DAY0 + Math.floor((no - 1) / 2) * 86400000 + (no % 2 === 1 ? 17 : 18) * 3600000;
+
   /* 시즌 1 — 무료 (12/14까지, 이후 500원) */
   const S1 = [
     ['①', '데일리 투두 & 루틴 트래커', '아침·오후·저녁 세 번만 열면 하루가 정리되는 1페이지 체크리스트.', ['루틴', '투두', '하루'], '23745713'],
@@ -63,18 +76,101 @@
       url: POSTYPE + id,
       thumb: `assets/cards/${String(startNo + i).padStart(2, '0')}.jpg`,
       preview: `assets/preview/${String(startNo + i).padStart(2, '0')}.jpg`,
+      publishAt: publishAt(startNo + i),
     }));
 
-  const DATA = [
+  /* 30종 전체 (아직 공개 전인 것도 포함) */
+  const ALL = [
     ...build(S1, 1, 1),
     ...build(S2, 2, 11),
     ...build(S3, 3, 21),
+  ];
+
+  /* ── 모음집(합본) ─────────────────────────────────────────────
+     2026-12-01 확정 가격. 포스타입 글 발행 전에는 카드를 그리지 않는다.
+     발행 후 `url`만 채우면 그 자리에서 판매 카드로 바뀐다. */
+  const BUNDLES = [
+    {
+      key: 's1',
+      tag: 'Season 1',
+      name: '시즌 1 모음집',
+      count: 10,
+      desc: '데일리 루틴·일기·가계부까지, 심플 데일리 10종',
+      price: 3500,
+      listPrice: 5000,
+      off: '약 30% 할인',
+      open: '12월 16일 오픈',
+      publishAt: '2026-12-16T21:00:00+09:00',
+      url: '',
+      symbols: S1.map(([s]) => s),
+    },
+    {
+      key: 's2',
+      tag: 'Season 2',
+      name: '시즌 2 모음집',
+      count: 10,
+      desc: '카페·감상·뷰티·수면까지, 라이프 10종',
+      price: 5900,
+      listPrice: 8000,
+      off: '약 26% 할인',
+      open: '12월 16일 오픈',
+      publishAt: '2026-12-16T21:00:00+09:00',
+      url: '',
+      symbols: S2.map(([s]) => s),
+    },
+    {
+      key: 's3',
+      tag: 'Season 3',
+      name: '시즌 3 모음집',
+      count: 10,
+      desc: '업무·목돈·여행·건강까지, 커리어·살림 10종',
+      price: 7500,
+      listPrice: 10000,
+      off: '25% 할인',
+      open: '12월 17일 오픈',
+      publishAt: '2026-12-17T21:00:00+09:00',
+      url: '',
+      symbols: S3.map(([s]) => s),
+    },
+    {
+      key: 'all',
+      tag: 'All Seasons',
+      name: '전 시즌 올인원',
+      count: 30,
+      desc: '시즌 1·2·3, 30종을 한 번에',
+      price: 14900,
+      listPrice: 23000,
+      off: '약 35% 할인',
+      best: true,
+      open: '12월 17일 오픈',
+      publishAt: '2026-12-17T21:00:00+09:00',
+      url: '',
+      symbols: ['①', '⑤', '⑩', '📸', '🎧', '✨', '💼', '✈️', '🎯'],
+    },
   ];
 
   const SEASON = {
     1: { name: '시즌 1', full: '시즌 1 · 심플 데일리', price: 0 },
     2: { name: '시즌 2', full: '시즌 2 · 라이프', price: 800 },
     3: { name: '시즌 3', full: '시즌 3 · 커리어·살림', price: 1000 },
+  };
+
+  /* ── 시간 도우미 ────────────────────────────────────────────── */
+  const won = (n) => n.toLocaleString('ko-KR');
+
+  const kst = (ms) => {
+    const d = new Date(ms + 9 * 3600000);
+    return {
+      month: d.getUTCMonth() + 1,
+      day: d.getUTCDate(),
+      hour: d.getUTCHours(),
+      week: d.getUTCDay(),
+    };
+  };
+  const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  const kstLabel = (ms) => {
+    const t = kst(ms);
+    return `${t.month}월 ${t.day}일(${WEEK[t.week]}) ${String(t.hour).padStart(2, '0')}:00`;
   };
 
   /* 남은 무료 기간 */
@@ -86,12 +182,18 @@
     return Math.round(diff / 86400000);
   };
   const isFreeOpen = () => Date.now() <= FREE_END;
-  const won = (n) => n.toLocaleString('ko-KR');
 
-  /* ── 상태 ───────────────────────────────────────────── */
+  /* ── 공개 상태 ──────────────────────────────────────────────── */
+  const isLive = (item) => Date.now() >= item.publishAt;
+  const liveItems = () => ALL.filter(isLive);
+  /* 모음집은 공개 시각이 지나고 포스타입 URL까지 채워졌을 때만 카드로 그린다 */
+  const liveBundles = () => BUNDLES.filter((b) => b.url && Date.now() >= Date.parse(b.publishAt));
+
+  /* ── 상태 ───────────────────────────────────────────────────── */
   let activeTab = 'all';
   let query = '';
   let lastFocused = null;
+  let live = [];
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const grid = $('#grid');
@@ -146,7 +248,54 @@
       <button class="card__open" type="button" data-open="${item.no}" aria-label="${item.title} 미리보기 열기"></button>
     </article>`;
 
-  /* ── 필터 & 렌더 ────────────────────────────────────── */
+  /* ── 모음집 카드 ────────────────────────────────────────────── */
+  const bundleCTA = (b) => {
+    if (b.url) {
+      return `<a class="btn btn--primary btn--full bundle__btn" href="${b.url}" target="_blank" rel="noopener">
+        포스타입에서 받기
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>`;
+    }
+    const label = Date.now() >= Date.parse(b.publishAt) ? '오픈 준비 중' : b.open;
+    return `<span class="bundle__soon"><span aria-hidden="true">🔔</span>${label}</span>`;
+  };
+
+  const bundleHTML = (b) => `
+    <article class="bundle${b.best ? ' bundle--best' : ''}">
+      <div class="bundle__head">
+        <span class="bundle__tag">${b.tag}</span>
+        ${b.best ? '<span class="bundle__pick">추천</span>' : ''}
+      </div>
+      <h3 class="bundle__name">${b.name}<span class="bundle__count">${b.count}종</span></h3>
+      <p class="bundle__desc">${b.desc}</p>
+      <ul class="bundle__symbols" aria-hidden="true">${b.symbols.map((s) => `<li>${s}</li>`).join('')}</ul>
+      <div class="bundle__prices">
+        <span class="bundle__now">${won(b.price)}<small>원</small></span>
+        <span class="bundle__was">${won(b.listPrice)}원</span>
+      </div>
+      <p class="bundle__off">${b.off}</p>
+      <div class="bundle__foot">${bundleCTA(b)}</div>
+    </article>`;
+
+  let bundlesKey = null;
+  const renderBundles = () => {
+    const list = liveBundles();
+    const section = $('#bundles');
+    if (!section) return;
+    const key = list.map((b) => b.key).join(',');
+    if (key === bundlesKey) return;
+    bundlesKey = key;
+
+    section.hidden = list.length === 0;
+    $('#bundle-grid').innerHTML = list.map(bundleHTML).join('');
+
+    const navLink = $('#nav-bundles');
+    const tab = $('#tab-bundles');
+    if (navLink) navLink.hidden = list.length === 0;
+    if (tab) tab.hidden = list.length === 0;
+  };
+
+  /* ── 필터 & 렌더 ────────────────────────────────────────────── */
   const matches = (item) => {
     if (activeTab !== 'all' && activeTab !== `s${item.season}`) return false;
     if (!query) return true;
@@ -159,7 +308,7 @@
   };
 
   const render = () => {
-    const list = DATA.filter(matches);
+    const list = live.filter(matches);
     grid.innerHTML = list.map(cardHTML).join('');
     empty.hidden = list.length !== 0;
     grid.hidden = list.length === 0;
@@ -184,13 +333,75 @@
     });
   };
 
-  /* ── 탭 ─────────────────────────────────────────────── */
+  /* ── 탭 · 헤더 문구 갱신 ────────────────────────────────────── */
+  const seasonTabs = [...document.querySelectorAll('.tab[data-season]')];
+
+  const applyState = () => {
+    live = liveItems();
+    const counts = { 1: 0, 2: 0, 3: 0 };
+    live.forEach((item) => { counts[item.season] += 1; });
+
+    // 시즌 탭: 공개된 게 하나도 없는 시즌은 숨긴다
+    seasonTabs.forEach((tab) => {
+      const season = tab.dataset.season;
+      const has = counts[season] > 0;
+      tab.hidden = !has;
+      if (activeTab === `s${season}` && !has) activeTab = 'all';
+    });
+
+    const allCount = $('#tab-count-all');
+    if (allCount) allCount.textContent = `(${counts[1] + counts[2] + counts[3]})`;
+
+    const s1Count = $('#tab-count-s1');
+    if (s1Count) s1Count.textContent = `(${counts[1]}/10)`;
+    const s1Label = $('#tab-s1-label');
+    if (s1Label) s1Label.textContent = isFreeOpen() ? '시즌 1 · 무료' : '시즌 1 · 500원';
+
+    // 상단 공개 수 · 다음 공개 안내
+    const openCount = $('#open-count');
+    if (openCount) openCount.textContent = `${live.length}종`;
+    const nextLine = $('#next-open');
+    if (nextLine) {
+      const next = ALL.find((item) => !isLive(item));
+      nextLine.textContent = next
+        ? `다음 공개 · ${kstLabel(next.publishAt)} ${next.symbol} ${next.title}`
+        : '이제 30종이 모두 열렸어요.';
+    }
+
+    // 히어로 통계
+    const statLive = $('#stat-live');
+    if (statLive) statLive.innerHTML = `${live.length}<span>종</span>`;
+    const statFree = $('#stat-free');
+    if (statFree) {
+      statFree.innerHTML = isFreeOpen() ? '무료<span>~12/14</span>' : '500<span>원</span>';
+    }
+
+    // 무료 D-day
+    const dday = $('#promo-dday');
+    const promo = $('#promo');
+    if (promo && dday) {
+      if (!isFreeOpen()) {
+        promo.innerHTML = '<span class="promo__gift" aria-hidden="true">📚</span><span>시즌 1 무료 배포가 끝나 이제 500원이에요.</span>';
+      } else if (dday.isConnected) {
+        const left = daysLeft();
+        dday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
+      }
+    }
+
+    renderBundles();
+  };
+
+  /* ── 탭 ─────────────────────────────────────────────────────── */
   const tabs = [...document.querySelectorAll('.tab')];
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       if (tab.dataset.tab === 'soon') {
         document.getElementById('coming-soon').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (tab.dataset.tab === 'bundles') {
+        document.getElementById('bundles').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
       tabs.forEach((t) => {
@@ -203,7 +414,7 @@
     });
   });
 
-  /* ── 검색 ───────────────────────────────────────────── */
+  /* ── 검색 ───────────────────────────────────────────────────── */
   let timer = 0;
   searchInput.addEventListener('input', () => {
     clearTimeout(timer);
@@ -232,9 +443,9 @@
     resetSearch();
   });
 
-  /* ── 모달 ───────────────────────────────────────────── */
+  /* ── 모달 ───────────────────────────────────────────────────── */
   const openModal = (no) => {
-    const item = DATA.find((d) => d.no === no);
+    const item = live.find((d) => d.no === no);
     if (!item) return;
 
     if (!modal.open) lastFocused = document.activeElement;
@@ -249,7 +460,7 @@
     $('#modal-desc').textContent = item.desc;
     $('#modal-tags').innerHTML = item.tags.map((t) => `<li>${t}</li>`).join('');
 
-    const related = DATA.filter((d) => d.season === item.season && d.no !== item.no).slice(0, 4);
+    const related = live.filter((d) => d.season === item.season && d.no !== item.no).slice(0, 4);
     $('#modal-related').innerHTML = related.map((d) => `
       <li><button type="button" data-related="${d.no}">
         <span class="related__symbol" aria-hidden="true">${d.symbol}</span>
@@ -318,17 +529,7 @@
     }
   });
 
-  /* ── 무료 D-day ─────────────────────────────────────── */
-  const promo = $('#promo');
-  const dday = $('#promo-dday');
-  const left = daysLeft();
-  if (isFreeOpen()) {
-    dday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
-  } else {
-    promo.innerHTML = '<span class="promo__gift" aria-hidden="true">📚</span><span>시즌 1 무료 배포가 끝나 이제 500원이에요.</span>';
-  }
-
-  /* ── 스크롤 / 등장 ──────────────────────────────────── */
+  /* ── 스크롤 / 등장 ──────────────────────────────────────────── */
   const header = $('.site-header');
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
   onScroll();
@@ -345,10 +546,27 @@
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
     : null;
 
-  document.querySelectorAll('.section__head, .steps, .coming__head, .soon').forEach((el) => {
-    el.classList.add('reveal');
-    if (io) io.observe(el); else el.classList.add('is-in');
-  });
+  const observeReveals = (root = document) => {
+    root.querySelectorAll('.section__head, .steps, .coming__head, .soon, .bundle').forEach((el) => {
+      if (el.dataset.revealReady) return;
+      el.dataset.revealReady = '1';
+      el.classList.add('reveal');
+      if (io) io.observe(el); else el.classList.add('is-in');
+    });
+  };
 
+  applyState();
   render();
+  observeReveals();
+
+  /* 17시·18시가 지나면 새 템플릿이 저절로 나타나도록 1분마다 확인 */
+  setInterval(() => {
+    if (liveItems().length !== live.length) {
+      applyState();
+      render();
+      observeReveals();
+    } else {
+      applyState();
+    }
+  }, 60000);
 })();
