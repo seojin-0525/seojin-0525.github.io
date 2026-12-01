@@ -266,7 +266,7 @@
         <span class="bundle__tag">${b.tag}</span>
         ${b.best ? '<span class="bundle__pick">추천</span>' : ''}
       </div>
-      <h3 class="bundle__name">${b.name}<span class="bundle__count">${b.count}종</span></h3>
+      <h3 class="bundle__name">${b.name} <span class="bundle__count">${b.count}종</span></h3>
       <p class="bundle__desc">${b.desc}</p>
       <ul class="bundle__symbols" aria-hidden="true">${b.symbols.map((s) => `<li>${s}</li>`).join('')}</ul>
       <div class="bundle__prices">
