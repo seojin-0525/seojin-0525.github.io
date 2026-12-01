@@ -9,7 +9,7 @@
   const FREE_END = Date.UTC(2026, 11, 14, 14, 59, 59);
   const FREE_END_DAY = '2026-12-14';
 
-  /* 시즌 1 — 무료 (12/14까지, 이후 900원) */
+  /* 시즌 1 — 무료 (12/14까지, 이후 500원) */
   const S1 = [
     ['①', '데일리 투두 & 루틴 트래커', '아침·오후·저녁 세 번만 열면 하루가 정리되는 1페이지 체크리스트.', ['루틴', '투두', '하루'], '23745713'],
     ['②', '대학생 시험기간·과제 마감 트래커', '마감일만 적어두면 놓치지 않는 시험기간 전용 일정표.', ['대학생', '시험', '과제'], '23745743'],
@@ -23,7 +23,7 @@
     ['⑩', '연말·새해 버킷리스트 & 회고', '한 해를 정리하고 새해 열 가지를 적는 버킷리스트.', ['연말', '새해', '회고'], '23751777'],
   ];
 
-  /* 시즌 2 — 라이프 (1,000원) */
+  /* 시즌 2 — 라이프 (800원) */
   const S2 = [
     ['📸', '가고 싶은 카페·맛집 리스트', '가보고 싶은 카페와 맛집을 지도처럼 모아두는 리스트.', ['카페', '맛집', '리스트'], '23751906'],
     ['🎬', '드라마·영화·웹툰 감상 기록', '본 것, 볼 것, 별점까지 한눈에 남기는 감상 기록.', ['드라마', '영화', '기록'], '23751919'],
@@ -73,7 +73,7 @@
 
   const SEASON = {
     1: { name: '시즌 1', full: '시즌 1 · 심플 데일리', price: 0 },
-    2: { name: '시즌 2', full: '시즌 2 · 라이프', price: 1000 },
+    2: { name: '시즌 2', full: '시즌 2 · 라이프', price: 800 },
     3: { name: '시즌 3', full: '시즌 3 · 커리어·살림', price: 1000 },
   };
 
@@ -106,7 +106,7 @@
   const seasonLabelLong = (item) => SEASON[item.season].full;
 
   const priceText = (item) => {
-    if (item.season === 1) return isFreeOpen() ? '무료' : '900원';
+    if (item.season === 1) return isFreeOpen() ? '무료' : '500원';
     return `${won(SEASON[item.season].price)}원`;
   };
 
@@ -114,7 +114,7 @@
     if (item.season === 1) {
       return isFreeOpen()
         ? `<span class="card__badge card__badge--free">무료</span>`
-        : `<span class="card__badge card__badge--paid">900원</span>`;
+        : `<span class="card__badge card__badge--paid">500원</span>`;
     }
     return `<span class="card__badge card__badge--paid">${won(SEASON[item.season].price)}원</span>`;
   };
@@ -153,7 +153,7 @@
     const hay = normalize([
       item.title, item.desc, item.tags.join(' '), item.symbol,
       `시즌${item.season}`, `no${item.no}`, String(item.no),
-      item.season === 1 ? '무료 free' : '유료 1000원 1,000원',
+      item.season === 1 ? '무료 free 500원' : item.season === 2 ? '유료 800원' : '유료 1000원 1,000원',
     ].join(' '));
     return query.trim().split(/\s+/).map(normalize).every((word) => hay.includes(word));
   };
@@ -263,10 +263,10 @@
 
     let price, note, cta;
     if (item.season === 1) {
-      price = freeOpen ? '무료' : '900원';
+      price = freeOpen ? '무료' : '500원';
       note = freeOpen
-        ? `12월 14일까지 · 이후 900원`
-        : '무료 배포가 끝나 900원에 판매 중이에요';
+        ? `12월 14일까지 · 이후 500원`
+        : '무료 배포가 끝나 500원에 판매 중이에요';
       cta = freeOpen ? '포스타입에서 바로 받기' : '포스타입에서 구매하기';
     } else {
       price = `${won(SEASON[item.season].price)}원`;
@@ -325,7 +325,7 @@
   if (isFreeOpen()) {
     dday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
   } else {
-    promo.innerHTML = '<span class="promo__gift" aria-hidden="true">📚</span><span>시즌 1 무료 배포가 끝나 이제 900원이에요.</span>';
+    promo.innerHTML = '<span class="promo__gift" aria-hidden="true">📚</span><span>시즌 1 무료 배포가 끝나 이제 500원이에요.</span>';
   }
 
   /* ── 스크롤 / 등장 ──────────────────────────────────── */
