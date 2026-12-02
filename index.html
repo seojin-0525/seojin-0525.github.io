@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>서진의 페이지 · 디지털 문구점 | 노션 템플릿 &amp; 디지털 굿즈</title>
-  <meta name="description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 &amp; 디지털 굿즈. 서진의 페이지 디지털 문구점에서 노션 템플릿을 만나보세요. 시즌 1은 12월 14일까지 무료 배포 중!">
+  <title>서진의 페이지 · 디지털 문구점 | 노션 템플릿 &amp; 카톡 테마</title>
+  <meta name="description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 &amp; 손그림 굿즈. 시즌 1은 12월 14일까지 무료, 단빵이 크리스마스 카톡 테마는 12월 17일까지 무료 배포 중!">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="서진의 페이지 · 디지털 문구점">
-  <meta property="og:description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 & 디지털 굿즈 — 시즌 1은 12월 14일까지 무료.">
+  <meta property="og:description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 & 손그림 굿즈 — 시즌 1은 12월 14일까지 무료, 단빵이 크리스마스 카톡 테마는 12월 17일까지 무료.">
   <meta property="og:image" content="assets/cards/03.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235F7464'/%3E%3Cpath d='M9 21c4 2 10 2 14-1M10 12h12M10 16h8' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -28,6 +28,7 @@
 
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#catalog">템플릿</a>
+        <a href="#goods" id="nav-goods" hidden>굿즈</a>
         <a href="#bundles" id="nav-bundles" hidden>모음집</a>
         <a href="#how">받는 방법</a>
         <a href="#coming-soon">Coming Soon</a>
@@ -58,16 +59,20 @@
             <span class="promo__dday" id="promo-dday">D-13</span>
           </p>
 
+          <p class="promo promo--xmas" id="promo-xmas">
+            <span class="promo__gift" aria-hidden="true">🎄</span>
+            <span>단빵이 크리스마스 카톡 테마 · 12월 17일까지 무료</span>
+            <span class="promo__dday" id="promo-xmas-dday">D-15</span>
+          </p>
+
           <div class="hero__actions">
             <a class="btn btn--primary" href="#catalog">
               템플릿 둘러보기
               <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--ghost" href="https://www.postype.com/@twenty06" target="_blank" rel="noopener">
-              포스타입 채널
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a class="btn btn--ghost" href="#goods">
+              🎄 카톡 테마 보기
             </a>
-          </div>
 
           <dl class="hero__stats">
             <div class="stat">
@@ -167,6 +172,24 @@
       </div>
     </section>
 
+    <!-- ── GOODS ──────────────────────────────────── -->
+    <section class="section goods" id="goods" aria-labelledby="goods-title" hidden>
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Digital Goods</p>
+            <h2 class="section__title" id="goods-title">손그림 굿즈</h2>
+          </div>
+          <p class="section__desc">
+            노션 말고 손으로 그린 굿즈도 있어요.<br>
+            <span>카카오톡 테마는 아이폰에서 바로 적용해요.</span>
+          </p>
+        </div>
+
+        <div class="goods-grid" id="goods-grid"></div>
+      </div>
+    </section>
+
     <!-- ── BUNDLES ──────────────────────────────────── -->
     <section class="bundles" id="bundles" aria-labelledby="bundles-title" hidden>
       <div class="wrap">
@@ -208,7 +231,7 @@
           <li class="step">
             <span class="step__num">02</span>
             <h3 class="step__title">포스타입에서 받기</h3>
-            <p class="step__desc">시즌 1은 무료로 바로, 시즌 2는 800원 · 시즌 3은 1,000원에 받아요.</p>
+            <p class="step__desc">시즌 1은 무료로 바로, 시즌 2는 800원 · 시즌 3은 1,000원에 받아요. 카톡 테마(1,100원)는 12월 18일부터 판매해요.</p>
           </li>
           <li class="step">
             <span class="step__num">03</span>
@@ -225,7 +248,7 @@
         <div class="coming__head">
           <p class="eyebrow eyebrow--light">Next in the shop</p>
           <h2 class="coming__title">곧 나와요</h2>
-          <p class="coming__desc">노션 템플릿부터 카톡 테마, 자동 가계부, 전자책까지 — 다음에 문구점에 들어올 것들이에요.</p>
+          <p class="coming__desc">노션 템플릿부터 배경화면, 자동 가계부, 전자책까지 — 다음에 문구점에 들어올 것들이에요.</p>
         </div>
 
         <div class="coming__grid">
@@ -243,9 +266,9 @@
             <span class="soon__icon" aria-hidden="true">🎨</span>
             <div class="soon__body">
               <span class="soon__tag">KakaoTalk · Wallpaper</span>
-              <h3>쪼꼬미 손그림 카톡 테마 &amp; 배경화면</h3>
-              <p>손으로 그린 쪼꼬미 친구들을 카톡 테마·아이폰/삼성 배경화면·스티커팩에 담아요.</p>
-              <span class="soon__date">12월 18일 오픈 예정</span>
+              <h3>단빵이 배경화면 &amp; 스티커팩</h3>
+              <p>크리스마스 카톡 테마에 이어, 단빵이 배경화면과 손그림 스티커팩을 준비하고 있어요. (테마는 지금 무료 배포 중!)</p>
+              <span class="soon__date">12월 18일부터 순차 오픈 예정</span>
             </div>
           </article>
 

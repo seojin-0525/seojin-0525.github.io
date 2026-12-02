@@ -9,6 +9,10 @@
   const FREE_END = Date.UTC(2026, 11, 14, 14, 59, 59);
   const FREE_END_DAY = '2026-12-14';
 
+  /* 단빵이 크리스마스 카톡 테마 — 2026-12-17 23:59:59 KST 까지 무료, 12-18 00:00 부터 1,100원 */
+  const XMAS_FREE_END = Date.UTC(2026, 11, 17, 14, 59, 59);
+  const XMAS_FREE_END_DAY = '2026-12-17';
+
   /* ── 템플릿 공개 시각 ─────────────────────────────────────────
      포스타입 예약 발행: 2026-11-30 ~ 12-14, 매일 17:00 · 18:00 두 편씩.
      1·2번만 11-30에 15시·16시로 당겨 올렸다.
@@ -100,8 +104,8 @@
       listPrice: 5000,
       off: '약 30% 할인',
       open: '12월 16일 오픈',
-      publishAt: '2026-12-16T21:00:00+09:00',
-      url: '',
+      publishAt: '2026-12-16T17:00:00+09:00',
+      url: 'https://www.postype.com/@twenty06/post/23761280',
       symbols: S1.map(([s]) => s),
     },
     {
@@ -114,8 +118,8 @@
       listPrice: 8000,
       off: '약 26% 할인',
       open: '12월 16일 오픈',
-      publishAt: '2026-12-16T21:00:00+09:00',
-      url: '',
+      publishAt: '2026-12-16T18:00:00+09:00',
+      url: 'https://www.postype.com/@twenty06/post/23761339',
       symbols: S2.map(([s]) => s),
     },
     {
@@ -128,8 +132,8 @@
       listPrice: 10000,
       off: '25% 할인',
       open: '12월 17일 오픈',
-      publishAt: '2026-12-17T21:00:00+09:00',
-      url: '',
+      publishAt: '2026-12-17T17:00:00+09:00',
+      url: 'https://www.postype.com/@twenty06/post/23761400',
       symbols: S3.map(([s]) => s),
     },
     {
@@ -143,9 +147,29 @@
       off: '약 35% 할인',
       best: true,
       open: '12월 17일 오픈',
-      publishAt: '2026-12-17T21:00:00+09:00',
-      url: '',
+      publishAt: '2026-12-17T18:00:00+09:00',
+      url: 'https://www.postype.com/@twenty06/post/23761438',
       symbols: ['①', '⑤', '⑩', '📸', '🎧', '✨', '💼', '✈️', '🎯'],
+    },
+  ];
+
+  /* ── 디지털 굿즈 ──────────────────────────────────────────────
+     카톡 테마 같은 손그림 굿즈. 노션 템플릿 진열대와 따로 보여 준다.
+     단빵이 크리스마스 테마: 2026-12-02 19:00 공개 → 12-17까지 무료 → 12-18부터 1,100원. */
+  const GOODS = [
+    {
+      key: 'xmas-theme',
+      tag: 'KakaoTalk Theme · iOS',
+      title: '단빵이 크리스마스 카톡 테마',
+      desc: '크림색 종이 질감 배경에 산타모자 쓴 단빵이가 빼꼼. 테마 적용 화면부터 채팅방·탭 아이콘까지 크리스마스 분위기로 바뀌어요.',
+      points: ['아이폰(iOS) 카카오톡 전용 (.ktheme)', '테마 화면 · 채팅방 · 하단 탭 아이콘 5종', '카카오톡 8.0.0 이상에서 사용'],
+      publishAt: Date.parse('2026-12-02T19:00:00+09:00'),
+      freeUntil: XMAS_FREE_END,
+      freeLabel: '12월 17일(목)까지 무료',
+      price: 1100,
+      url: 'https://www.postype.com/@twenty06/post/23762317',
+      thumb: 'assets/goods/theme-christmas-card.jpg',
+      alt: '단빵이 크리스마스 카톡 테마 미리보기 — 테마 화면과 채팅방',
     },
   ];
 
@@ -182,6 +206,14 @@
     return Math.round(diff / 86400000);
   };
   const isFreeOpen = () => Date.now() <= FREE_END;
+  const isXmasFreeOpen = () => Date.now() <= XMAS_FREE_END;
+
+  /* 오늘(서울)과 기준일 사이의 남은 날 */
+  const dayStr = (ms) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date(ms));
+  const daysUntil = (ms) =>
+    Math.round((Date.parse(`${dayStr(ms)}T00:00:00Z`) - Date.parse(`${dayStr(Date.now())}T00:00:00Z`)) / 86400000);
 
   /* ── 공개 상태 ──────────────────────────────────────────────── */
   const isLive = (item) => Date.now() >= item.publishAt;
@@ -295,6 +327,58 @@
     if (tab) tab.hidden = list.length === 0;
   };
 
+  const goodsLive = () => GOODS.filter((g) => Date.now() >= g.publishAt);
+
+  const goodsHTML = (g) => {
+    const free = isXmasFreeOpen();
+    const price = free ? '무료' : `${won(g.price)}원`;
+    const priceNote = free
+      ? `${g.freeLabel} · 12월 18일(금)부터 ${won(g.price)}원`
+      : `12월 18일(금)부터 ${won(g.price)}원에 판매 중이에요`;
+    const left = daysUntil(g.freeUntil);
+    const dday = free ? `<span class="good__dday">${left <= 0 ? 'D-DAY' : `D-${left}`}</span>` : '';
+    return `
+    <article class="good">
+      <a class="good__thumb" href="${g.url}" target="_blank" rel="noopener">
+        <img src="${g.thumb}" alt="${g.alt}" width="600" height="450" loading="lazy" decoding="async">
+        <span class="good__badge${free ? ' good__badge--free' : ''}">${free ? '무료 배포 중' : `${won(g.price)}원`}</span>
+      </a>
+      <div class="good__body">
+        <p class="good__tag">${g.tag}</p>
+        <h3 class="good__title">${g.title} ${dday}</h3>
+        <p class="good__desc">${g.desc}</p>
+        <ul class="good__points">${g.points.map((p) => `<li>${p}</li>`).join('')}</ul>
+        <div class="good__foot">
+          <div class="good__prices">
+            <span class="good__price${free ? ' good__price--free' : ''}">${price}</span>
+            <span class="good__note">${priceNote}</span>
+          </div>
+          <a class="btn btn--primary btn--sm" href="${g.url}" target="_blank" rel="noopener">
+            포스타입에서 ${free ? '무료로 받기' : '구매하기'}
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  let goodsKey = null;
+  const renderGoods = () => {
+    const section = $('#goods');
+    if (!section) return;
+    const list = goodsLive();
+    const key = list.map((g) => `${g.key}:${isXmasFreeOpen() ? 'free' : 'paid'}`).join(',');
+    if (key === goodsKey) return;
+    goodsKey = key;
+
+    section.hidden = list.length === 0;
+    $('#goods-grid').innerHTML = list.map(goodsHTML).join('');
+    const navLink = $('#nav-goods');
+    if (navLink) navLink.hidden = list.length === 0;
+    const tab = document.querySelector('.tab[data-tab="goods"]');
+    if (tab) tab.hidden = list.length === 0;
+  };
+
   /* ── 필터 & 렌더 ────────────────────────────────────────────── */
   const matches = (item) => {
     if (activeTab !== 'all' && activeTab !== `s${item.season}`) return false;
@@ -388,6 +472,19 @@
       }
     }
 
+    // 히어로의 카톡 테마 무료 안내
+    const xmasPromo = $('#promo-xmas');
+    const xmasDday = $('#promo-xmas-dday');
+    if (xmasPromo) {
+      if (!isXmasFreeOpen()) {
+        xmasPromo.innerHTML = '<span class="promo__gift" aria-hidden="true">🎄</span><span>단빵이 크리스마스 카톡 테마, 지금은 1,100원에 판매 중이에요.</span>';
+      } else if (xmasDday && xmasDday.isConnected) {
+        const left = daysUntil(XMAS_FREE_END);
+        xmasDday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
+      }
+    }
+
+    renderGoods();
     renderBundles();
   };
 
