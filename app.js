@@ -171,6 +171,20 @@
       thumb: 'assets/goods/theme-christmas-card.jpg',
       alt: '단빵이 크리스마스 카톡 테마 미리보기 — 테마 화면과 채팅방',
     },
+    {
+      key: 'xmas-stickers',
+      tag: 'GoodNotes Stickers · 20종 PNG',
+      title: '단빵이 크리스마스 스티커팩 20종',
+      desc: '산타모자·목도리·붕어빵·트리까지! 다이어리 위 아무 곳에나 쏙 붙이는 투명 배경 손그림 단빵이 스티커 20종 세트예요.',
+      points: ['투명 배경 고해상도 PNG 20종 (.zip)', '굿노트·노타빌리티·다꾸 앱 모두 호환', '12월 3일 오전 10시 오픈'],
+      publishAt: Date.parse('2026-12-03T10:00:00+09:00'),
+      freeUntil: XMAS_FREE_END,
+      freeLabel: '12월 17일(목)까지 무료',
+      price: 1000,
+      url: 'https://www.postype.com/@twenty06/post/23763222',
+      thumb: 'assets/goods/stickers-christmas-card.jpg',
+      alt: '단빵이 크리스마스 굿노트 스티커팩 20종 미리보기',
+    },
   ];
 
   const SEASON = {
