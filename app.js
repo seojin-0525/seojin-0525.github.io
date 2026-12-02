@@ -341,21 +341,26 @@
     if (tab) tab.hidden = list.length === 0;
   };
 
-  const goodsLive = () => GOODS.filter((g) => Date.now() >= g.publishAt);
+  const goodsLive = () => GOODS;
 
   const goodsHTML = (g) => {
+    const published = Date.now() >= g.publishAt;
     const free = isXmasFreeOpen();
     const price = free ? '무료' : `${won(g.price)}원`;
-    const priceNote = free
-      ? `${g.freeLabel} · 12월 18일(금)부터 ${won(g.price)}원`
-      : `12월 18일(금)부터 ${won(g.price)}원에 판매 중이에요`;
+    const priceNote = !published
+      ? `12월 3일(목) 10시~12월 17일(목) 무료 · 12월 18일(금)부터 ${won(g.price)}원`
+      : (free
+        ? `${g.freeLabel} · 12월 18일(금)부터 ${won(g.price)}원`
+        : `12월 18일(금)부터 ${won(g.price)}원에 판매 중이에요`);
     const left = daysUntil(g.freeUntil);
     const dday = free ? `<span class="good__dday">${left <= 0 ? 'D-DAY' : `D-${left}`}</span>` : '';
+    const badgeText = !published ? '오늘 10시 오픈' : (free ? '무료 배포 중' : `${won(g.price)}원`);
+    const ctaText = !published ? '오늘 10시 포스타입 오픈' : `포스타입에서 ${free ? '무료로 받기' : '구매하기'}`;
     return `
     <article class="good">
       <a class="good__thumb" href="${g.url}" target="_blank" rel="noopener">
         <img src="${g.thumb}" alt="${g.alt}" width="600" height="450" loading="lazy" decoding="async">
-        <span class="good__badge${free ? ' good__badge--free' : ''}">${free ? '무료 배포 중' : `${won(g.price)}원`}</span>
+        <span class="good__badge${free ? ' good__badge--free' : ''}">${badgeText}</span>
       </a>
       <div class="good__body">
         <p class="good__tag">${g.tag}</p>
@@ -368,7 +373,7 @@
             <span class="good__note">${priceNote}</span>
           </div>
           <a class="btn btn--primary btn--sm" href="${g.url}" target="_blank" rel="noopener">
-            포스타입에서 ${free ? '무료로 받기' : '구매하기'}
+            ${ctaText}
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -381,7 +386,7 @@
     const section = $('#goods');
     if (!section) return;
     const list = goodsLive();
-    const key = list.map((g) => `${g.key}:${isXmasFreeOpen() ? 'free' : 'paid'}`).join(',');
+    const key = list.map((g) => `${g.key}:${Date.now() >= g.publishAt ? 'live' : 'soon'}:${isXmasFreeOpen() ? 'free' : 'paid'}`).join(',');
     if (key === goodsKey) return;
     goodsKey = key;
 
