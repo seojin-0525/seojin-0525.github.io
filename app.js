@@ -154,8 +154,9 @@
   ];
 
   /* ── 디지털 굿즈 ──────────────────────────────────────────────
-     카톡 테마 같은 손그림 굿즈. 노션 템플릿 진열대와 따로 보여 준다.
-     단빵이 크리스마스 테마: 2026-12-02 19:00 공개 → 12-17까지 무료 → 12-18부터 1,100원. */
+     카톡 테마·배경화면 같은 손그림 굿즈. 노션 템플릿 진열대와 따로 보여 준다.
+     - 단빵이 크리스마스 테마: 2026-12-02 19:00 공개 → 12-17까지 무료 → 12-18부터 500원
+     - 폰 배경화면 3세트: 2026-12-04 01시 공개, 무료 기간 없이 상시 500원 (freeUntil 없음) */
   const GOODS = [
     {
       key: 'xmas-theme',
@@ -166,7 +167,8 @@
       publishAt: Date.parse('2026-12-02T19:00:00+09:00'),
       freeUntil: XMAS_FREE_END,
       freeLabel: '12월 17일(목)까지 무료',
-      price: 1100,
+      paidFrom: '12월 18일(금)',
+      price: 500,
       url: 'https://www.postype.com/@twenty06/post/23762317',
       thumb: 'assets/goods/theme-christmas-card.jpg',
       alt: '단빵이 크리스마스 카톡 테마 미리보기 — 테마 화면과 채팅방',
@@ -180,17 +182,57 @@
       publishAt: Date.parse('2026-12-03T10:00:00+09:00'),
       freeUntil: XMAS_FREE_END,
       freeLabel: '12월 17일(목)까지 무료',
-      price: 1000,
+      paidFrom: '12월 18일(금)',
+      price: 500,
       url: 'https://www.postype.com/@twenty06/post/23763222',
       thumb: 'assets/goods/stickers-christmas-card.jpg',
       alt: '단빵이 크리스마스 굿노트 스티커팩 20종 미리보기',
+    },
+    {
+      key: 'wallpaper-set1',
+      tag: 'Phone Wallpaper · 10종 JPG',
+      title: '단빵이 손그림 폰 배경화면 1세트 10종',
+      desc: '눈등불 켜진 겨울 밤부터 벚꽃 소풍까지, 손그림 단빵이의 사계절을 담은 배경화면 10장이에요.',
+      points: ['세로형 JPG 10장 (.zip)', '아이폰·안드로이드 잠금화면·홈화면에 그대로', '구매 후 포스타입에서 바로 내려받아요'],
+      publishAt: Date.parse('2026-12-04T01:02:23+09:00'),
+      price: 500,
+      note: '무료 기간 없이 상시 500원이에요',
+      url: 'https://www.postype.com/@twenty06/post/23774966',
+      thumb: 'assets/goods/wallpaper-set1.jpg',
+      alt: '단빵이 손그림 폰 배경화면 1세트 대표 이미지 — 눈등불 켠 겨울 단빵이',
+    },
+    {
+      key: 'wallpaper-set2',
+      tag: 'Phone Wallpaper · 10종 JPG',
+      title: '단빵이 미니 친구들 폰 배경화면 2세트 10종',
+      desc: '창가 햇살, 이불 속 낮잠, 비 오는 날 우산 아래까지 — 미니 친구들의 소소한 하루 10장이에요.',
+      points: ['세로 1080×1920 JPG 10장 (.zip)', '아이폰·안드로이드 잠금화면·홈화면에 그대로', '구매 후 포스타입에서 바로 내려받아요'],
+      publishAt: Date.parse('2026-12-04T01:12:55+09:00'),
+      price: 500,
+      note: '무료 기간 없이 상시 500원이에요',
+      url: 'https://www.postype.com/@twenty06/post/23775043',
+      thumb: 'assets/goods/wallpaper-set2.jpg',
+      alt: '단빵이 미니 친구들 폰 배경화면 2세트 대표 이미지 — 우산 쓴 병아리와 강아지',
+    },
+    {
+      key: 'wallpaper-set3',
+      tag: 'Phone Wallpaper · 10종 JPG',
+      title: '계절과 감성 폰 배경화면 3세트 10종',
+      desc: '봄 꽃길부터 눈 내리는 밤 골목까지, 계절의 색을 손그림으로 담은 배경화면 10장이에요.',
+      points: ['세로 1080×1920 JPG 10장 (.zip)', '아이폰·안드로이드 잠금화면·홈화면에 그대로', '구매 후 포스타입에서 바로 내려받아요'],
+      publishAt: Date.parse('2026-12-04T01:21:55+09:00'),
+      price: 500,
+      note: '무료 기간 없이 상시 500원이에요',
+      url: 'https://www.postype.com/@twenty06/post/23775103',
+      thumb: 'assets/goods/wallpaper-set3.jpg',
+      alt: '계절과 감성 폰 배경화면 3세트 대표 이미지 — 수국 핀 여름 바다',
     },
   ];
 
   const SEASON = {
     1: { name: '시즌 1', full: '시즌 1 · 심플 데일리', price: 0 },
-    2: { name: '시즌 2', full: '시즌 2 · 라이프', price: 800 },
-    3: { name: '시즌 3', full: '시즌 3 · 커리어·살림', price: 1000 },
+    2: { name: '시즌 2', full: '시즌 2 · 라이프', price: 500 },
+    3: { name: '시즌 3', full: '시즌 3 · 커리어·살림', price: 500 },
   };
 
   /* ── 시간 도우미 ────────────────────────────────────────────── */
@@ -343,19 +385,36 @@
 
   const goodsLive = () => GOODS;
 
+  /* freeUntil 이 없는 상품은 무료 기간 없이 상시 판매한다 */
+  const isFreeOpenFor = (g) => !!g.freeUntil && Date.now() <= g.freeUntil;
+
   const goodsHTML = (g) => {
     const published = Date.now() >= g.publishAt;
-    const free = isXmasFreeOpen();
+    const hasFree = !!g.freeUntil;
+    const free = isFreeOpenFor(g);
+    const paidFrom = g.paidFrom || '무료 배포 종료 후';
     const price = free ? '무료' : `${won(g.price)}원`;
-    const priceNote = !published
-      ? `12월 3일(목) 10시~12월 17일(목) 무료 · 12월 18일(금)부터 ${won(g.price)}원`
-      : (free
-        ? `${g.freeLabel} · 12월 18일(금)부터 ${won(g.price)}원`
-        : `12월 18일(금)부터 ${won(g.price)}원에 판매 중이에요`);
-    const left = daysUntil(g.freeUntil);
-    const dday = free ? `<span class="good__dday">${left <= 0 ? 'D-DAY' : `D-${left}`}</span>` : '';
-    const badgeText = !published ? '오늘 10시 오픈' : (free ? '무료 배포 중' : `${won(g.price)}원`);
-    const ctaText = !published ? '오늘 10시 포스타입 오픈' : `포스타입에서 ${free ? '무료로 받기' : '구매하기'}`;
+
+    let priceNote;
+    if (!published) {
+      priceNote = hasFree
+        ? `${kstLabel(g.publishAt)} 오픈 · ${g.freeLabel} · 이후 ${won(g.price)}원`
+        : `${kstLabel(g.publishAt)} 오픈 · ${won(g.price)}원`;
+    } else if (free) {
+      priceNote = `${g.freeLabel} · ${paidFrom}부터 ${won(g.price)}원`;
+    } else if (hasFree) {
+      priceNote = `${paidFrom}부터 ${won(g.price)}원에 판매 중이에요`;
+    } else {
+      priceNote = g.note || `구매 후 바로 내려받아요 · ${won(g.price)}원`;
+    }
+
+    const dday = free
+      ? `<span class="good__dday">${daysUntil(g.freeUntil) <= 0 ? 'D-DAY' : `D-${daysUntil(g.freeUntil)}`}</span>`
+      : '';
+    const badgeText = !published ? '오픈 준비 중' : (free ? '무료 배포 중' : `${won(g.price)}원`);
+    const ctaText = !published
+      ? '포스타입에서 곧 만나요'
+      : `포스타입에서 ${free ? '무료로 받기' : '구매하기'}`;
     return `
     <article class="good">
       <a class="good__thumb" href="${g.url}" target="_blank" rel="noopener">
@@ -386,7 +445,7 @@
     const section = $('#goods');
     if (!section) return;
     const list = goodsLive();
-    const key = list.map((g) => `${g.key}:${Date.now() >= g.publishAt ? 'live' : 'soon'}:${isXmasFreeOpen() ? 'free' : 'paid'}`).join(',');
+    const key = list.map((g) => `${g.key}:${Date.now() >= g.publishAt ? 'live' : 'soon'}:${isFreeOpenFor(g) ? 'free' : 'paid'}`).join(',');
     if (key === goodsKey) return;
     goodsKey = key;
 
@@ -405,7 +464,7 @@
     const hay = normalize([
       item.title, item.desc, item.tags.join(' '), item.symbol,
       `시즌${item.season}`, `no${item.no}`, String(item.no),
-      item.season === 1 ? '무료 free 500원' : item.season === 2 ? '유료 800원' : '유료 1000원 1,000원',
+      item.season === 1 ? '무료 free 500원' : '유료 500원',
     ].join(' '));
     return query.trim().split(/\s+/).map(normalize).every((word) => hay.includes(word));
   };
@@ -496,7 +555,7 @@
     const xmasDday = $('#promo-xmas-dday');
     if (xmasPromo) {
       if (!isXmasFreeOpen()) {
-        xmasPromo.innerHTML = '<span class="promo__gift" aria-hidden="true">🎄</span><span>단빵이 크리스마스 카톡 테마, 지금은 1,100원에 판매 중이에요.</span>';
+        xmasPromo.innerHTML = '<span class="promo__gift" aria-hidden="true">🎄</span><span>단빵이 크리스마스 카톡 테마, 지금은 500원에 판매 중이에요.</span>';
       } else if (xmasDday && xmasDday.isConnected) {
         const left = daysUntil(XMAS_FREE_END);
         xmasDday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
