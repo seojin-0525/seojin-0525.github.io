@@ -249,6 +249,32 @@
       thumb: 'assets/goods/watch-faces-card.jpg',
       alt: '애플워치 사진 페이스 배경화면 20종 미리보기 — 겨울 밤·하트 리본·말티즈',
     },
+    {
+      key: 'desktop-jan2027',
+      tag: 'Desktop Wallpaper · 20종 JPG',
+      title: '2027년 1월 노트북·아이패드 배경화면 20종',
+      desc: '눈 내리는 겨울 창가부터 라벤더 노을, 차콜빛 별밤까지. 1월에 어울리는 열 가지 테마를 달력 버전과 무달력 버전으로 각각 담았어요.',
+      points: ['가로 1920×1080 JPG 20장 (.zip) · 달력 10 + 무달력 10', '노트북 바탕화면·아이패드 배경화면에 그대로', '구매 후 포스타입에서 바로 내려받아요'],
+      publishAt: Date.parse('2026-12-07T10:00:00+09:00'),
+      price: 500,
+      note: '상시 500원 · 2027년 2월 1일부터 무료 전환이에요',
+      url: 'https://www.postype.com/@twenty06/post/23800933',
+      thumb: 'assets/goods/desktop-jan2027-card.jpg',
+      alt: '2027년 1월 노트북·아이패드 배경화면 20종 미리보기 — 겨울 창가·핑크 리본·라벤더 노을·별빛',
+    },
+    {
+      key: 'mandalart-2027',
+      tag: 'PDF Planner · A4 4페이지',
+      title: '2027 만다라트 & 2026 연말 회고 플래너',
+      desc: '2026년을 돌아보는 열 가지 질문과 2027년 81칸 만다라트, 분기 액션플랜과 버킷리스트까지 담은 A4 4페이지 플래너예요.',
+      points: ['A4 가로 PDF 4페이지', '굿노트·노타빌리티·플렉슬 필기 앱 호환', 'A4로 인쇄해 손으로 채워도 좋아요'],
+      publishAt: Date.parse('2026-12-07T10:00:00+09:00'),
+      price: 500,
+      note: '무료 기간 없이 상시 500원이에요',
+      url: 'https://www.postype.com/@twenty06/post/23801057',
+      thumb: 'assets/goods/mandalart-2027-card.jpg',
+      alt: '2027 만다라트·연말 회고 플래너 미리보기 — 표지·10문답·81칸 만다라트·분기 액션플랜',
+    },
   ];
 
   const SEASON = {
