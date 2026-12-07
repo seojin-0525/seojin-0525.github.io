@@ -391,6 +391,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: translateY(-2px);
 }
 .btn--sm { height: 42px; padding: 0 20px; font-size: 13.5px; }
+
+/* 공개 전(예약 발행 대기) 상품의 CTA — 링크 없는 준비 중 상태 */
+.btn--soon { opacity: .55; pointer-events: none; cursor: default; }
 .btn--full { width: 100%; }
 
 .hero__stats {

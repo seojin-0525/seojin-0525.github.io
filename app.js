@@ -477,12 +477,25 @@
     const ctaText = !published
       ? '포스타입에서 곧 만나요'
       : `포스타입에서 ${free ? '무료로 받기' : '구매하기'}`;
+
+    /* 공개 전에는 예약 글이 아직 열리지 않으므로 404 로 가는 링크 대신 준비 중 표시만 둔다 */
+    const thumbInner = `
+        <img src="${g.thumb}" alt="${g.alt}" width="600" height="450" loading="lazy" decoding="async">
+        <span class="good__badge${free ? ' good__badge--free' : ''}">${badgeText}</span>`;
+    const thumb = published
+      ? `<a class="good__thumb" href="${g.url}" target="_blank" rel="noopener">${thumbInner}
+      </a>`
+      : `<div class="good__thumb">${thumbInner}
+      </div>`;
+    const cta = published
+      ? `<a class="btn btn--primary btn--sm" href="${g.url}" target="_blank" rel="noopener">
+            ${ctaText}
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>`
+      : `<span class="btn btn--primary btn--sm btn--soon">${ctaText}</span>`;
     return `
     <article class="good">
-      <a class="good__thumb" href="${g.url}" target="_blank" rel="noopener">
-        <img src="${g.thumb}" alt="${g.alt}" width="600" height="450" loading="lazy" decoding="async">
-        <span class="good__badge${free ? ' good__badge--free' : ''}">${badgeText}</span>
-      </a>
+      ${thumb}
       <div class="good__body">
         <p class="good__tag">${g.tag}</p>
         <h3 class="good__title">${g.title} ${dday}</h3>
@@ -493,10 +506,7 @@
             <span class="good__price${free ? ' good__price--free' : ''}">${price}</span>
             <span class="good__note">${priceNote}</span>
           </div>
-          <a class="btn btn--primary btn--sm" href="${g.url}" target="_blank" rel="noopener">
-            ${ctaText}
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11l6-6M5.5 5H11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          ${cta}
         </div>
       </div>
     </article>`;
