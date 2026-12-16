@@ -463,6 +463,12 @@
     const tab = $('#tab-bundles');
     if (navLink) navLink.hidden = list.length === 0;
     if (tab) tab.hidden = list.length === 0;
+
+    /* 지금 열린 모음집 수만큼 섹션 문구·탭 숫자를 맞춘다 (12/16은 2종, 12/17부터 4종) */
+    const countEl = $('#bundles-count');
+    if (countEl) countEl.textContent = String(list.length);
+    const tabCount = $('#tab-count-bundles');
+    if (tabCount) tabCount.textContent = `(${list.length})`;
   };
 
   const goodsLive = () => GOODS;
