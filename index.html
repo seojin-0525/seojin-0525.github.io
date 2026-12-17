@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>서진의 500원 문구점 | 노션 템플릿 &amp; 카톡 테마</title>
-  <meta name="description" content="단품 전부 500원! 하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 &amp; 손그림 굿즈. 시즌 1은 12월 14일까지 무료, 단빵이 크리스마스 카톡 테마는 12월 17일까지 무료 배포 중!">
+  <meta name="description" content="단품 전부 500원! 하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 &amp; 손그림 굿즈. 노션 템플릿 30종과 시즌 모음집 4종(3,000원·올인원 9,900원), 겨울 카톡 테마·배경화면까지 한자리에.">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="서진의 500원 문구점">
-  <meta property="og:description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 & 손그림 굿즈 — 시즌 1은 12월 14일까지 무료, 단빵이 크리스마스 카톡 테마는 12월 17일까지 무료.">
+  <meta property="og:description" content="하루를 조금 더 편하고 다정하게 정리하는 노션 템플릿 & 손그림 굿즈 — 노션 템플릿 30종과 시즌 모음집 4종, 겨울 카톡 테마·배경화면까지.">
   <meta property="og:image" content="assets/cards/03.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235F7464'/%3E%3Cpath d='M9 21c4 2 10 2 14-1M10 12h12M10 16h8' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=20261208-1">
@@ -55,14 +55,14 @@
 
           <p class="promo" id="promo">
             <span class="promo__gift" aria-hidden="true">🎁</span>
-            <span>시즌 1(1~10번) 12월 14일까지 무료 배포 중!</span>
-            <span class="promo__dday" id="promo-dday">D-13</span>
+            <span>시즌 1(1~10번) 무료 배포가 끝나 이제 500원이에요.</span>
+            <span class="promo__dday" id="promo-dday"></span>
           </p>
 
           <p class="promo promo--xmas" id="promo-xmas">
             <span class="promo__gift" aria-hidden="true">🎄</span>
             <span>단빵이 크리스마스 카톡 테마 · 12월 17일까지 무료</span>
-            <span class="promo__dday" id="promo-xmas-dday">D-15</span>
+            <span class="promo__dday" id="promo-xmas-dday">D-DAY</span>
           </p>
 
           <div class="hero__actions">
@@ -73,6 +73,7 @@
             <a class="btn btn--ghost" href="#goods">
               🖼️ 손그림 굿즈 보기
             </a>
+          </div>
 
           <dl class="hero__stats">
             <div class="stat">
@@ -80,12 +81,12 @@
               <dd class="stat__num" id="stat-live">4<span>종</span></dd>
             </div>
             <div class="stat">
-              <dt class="stat__label">매일 17·18시 오픈</dt>
-              <dd class="stat__num">2<span>편</span></dd>
+              <dt class="stat__label">시즌 모음집</dt>
+              <dd class="stat__num">4<span>종</span></dd>
             </div>
             <div class="stat">
-              <dt class="stat__label">시즌 1 무료 배포</dt>
-              <dd class="stat__num" id="stat-free">무료<span>~12/14</span></dd>
+              <dt class="stat__label">시즌 1 단품</dt>
+              <dd class="stat__num" id="stat-free">500<span>원</span></dd>
             </div>
           </dl>
         </div>
@@ -113,8 +114,8 @@
     <!-- ── MARQUEE ──────────────────────────────────── -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Notion Template</span><span>Digital Goods</span><span>Seojin's Page</span><span>30 Templates</span><span>Season 1 Free</span>
-        <span>Notion Template</span><span>Digital Goods</span><span>Seojin's Page</span><span>30 Templates</span><span>Season 1 Free</span>
+        <span>Notion Template</span><span>Digital Goods</span><span>Seojin's Page</span><span>30 Templates</span><span>4 Bundles</span>
+        <span>Notion Template</span><span>Digital Goods</span><span>Seojin's Page</span><span>30 Templates</span><span>4 Bundles</span>
       </div>
     </div>
 
@@ -208,7 +209,7 @@
 
         <p class="bundles__note">
           모음집은 그 시즌 템플릿을 한 번에 담아, 낱개 가격을 합친 것보다 저렴해요.<br class="br-mob">
-          포스타입 글 발행과 함께 열려요.
+          지금은 시즌 모음집 3종과 전 시즌 올인원까지 네 가지 모두 열려 있어요.
         </p>
       </div>
     </section>
@@ -226,12 +227,12 @@
           <li class="step">
             <span class="step__num">01</span>
             <h3 class="step__title">끌리는 템플릿 고르기</h3>
-            <p class="step__desc">지금 열려 있는 카드를 눌러 미리보기와 가격을 확인해요. 매일 17시·18시에 두 편씩 새로 열려요.</p>
+            <p class="step__desc">지금 열려 있는 카드를 눌러 미리보기와 가격을 확인해요. 노션 템플릿 30종은 모두 열려 있어요.</p>
           </li>
           <li class="step">
             <span class="step__num">02</span>
             <h3 class="step__title">포스타입에서 받기</h3>
-            <p class="step__desc">시즌 1은 12월 14일까지, 애플워치 사진 페이스는 12월 20일까지, 심플·미니멀 60종은 12월 28일까지 무료예요. 나머지 단품(노션 시즌 2·3, 카톡 테마, 스티커팩, 폰·노트북 배경화면, 만다라트 플래너)은 전부 500원에 받아요.</p>
+            <p class="step__desc">노션 템플릿 30종은 모두 500원이고, 시즌 모음집은 3,000원·전 시즌 올인원은 9,900원이에요. 기간 한정 무료 상품은 카드에 남은 날짜가 표시돼요.</p>
           </li>
           <li class="step">
             <span class="step__num">03</span>
@@ -253,12 +254,12 @@
 
         <div class="coming__grid">
           <article class="soon">
-            <span class="soon__icon" aria-hidden="true">🗂</span>
+            <span class="soon__icon" aria-hidden="true">✍️</span>
             <div class="soon__body">
-              <span class="soon__tag">Notion · Season 2·3</span>
-              <h3>시즌 2·3 노션 템플릿 &amp; 모음집 합본</h3>
-              <p>라이프 시즌 2(500원)·커리어·살림 시즌 3(500원)가 매일 두 편씩 열리고, 12월 16~17일에는 시즌별 모음집과 전 시즌 올인원이 나와요.</p>
-              <span class="soon__date">12월 5일~17일 순차 오픈</span>
+              <span class="soon__tag">Trace Sheet · PDF</span>
+              <h3>손글씨 교정 연습지 PDF 4종</h3>
+              <p>모음·자음·문장 연습지와 24장 합본까지, 따라 쓰며 글씨를 고르는 연습지예요. 12월 18일부터 순차로 무료 공개하고, 2027년 1월 1일부터 유료로 바뀌어요.</p>
+              <span class="soon__date">12월 18일~20일 무료 공개</span>
             </div>
           </article>
 
@@ -326,7 +327,7 @@
 
     <div class="wrap footer__bottom">
       <p>© 2026 서진의 500원 문구점 · Seojin Studio</p>
-      <p>시즌 1 무료 배포는 2026년 12월 14일까지예요.</p>
+      <p>노션 템플릿 30종 · 시즌 모음집 4종 · 손그림 굿즈까지.</p>
     </div>
   </footer>
 
