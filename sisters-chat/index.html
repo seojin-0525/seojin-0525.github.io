@@ -10,89 +10,117 @@
   <link rel="manifest" href="manifest.webmanifest">
   <style>
     :root {
-      --ground: #F6F7F9;
+      --bg: #BACEE0;
+      --header: rgba(186, 206, 224, 0.94);
       --card: #FFFFFF;
-      --fill: #F1F2F5;
+      --fill: #F1F3F6;
       --text: #111214;
-      --quiet: #6B7078;
-      --faint: #9AA0A8;
+      --quiet: #5A6270;
+      --faint: #6D7684;
+      --my-bubble: #FEE500;
+      --my-text: #111214;
+      --other-bubble: #FFFFFF;
       --key: #111214;
       --on-key: #FFFFFF;
       --red: #C93B3B;
+      --divider: rgba(0, 0, 0, 0.14);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --ground: #101114;
-        --card: #1B1D22;
-        --fill: rgb(255 255 255 / .08);
+        --bg: #15171C;
+        --header: rgba(21, 23, 28, 0.94);
+        --card: #22252C;
+        --fill: rgb(255 255 255 / .09);
         --text: #F4F5F7;
-        --quiet: #B6BAC4;
-        --faint: #7E8490;
-        --key: #F4F5F7;
+        --quiet: #A9B0BC;
+        --faint: #848B98;
+        --my-bubble: #FEE500;
+        --my-text: #111214;
+        --other-bubble: #2A2E37;
+        --key: #FEE500;
         --on-key: #111214;
         --red: #F87171;
+        --divider: rgba(255, 255, 255, 0.16);
       }
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--ground);
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, sans-serif;
       word-break: keep-all;
       overflow-wrap: break-word;
       min-height: 100dvh;
     }
-    .wrap {
-      max-width: 760px;
+    .login-wrap {
+      max-width: 520px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(130px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: calc(24px + env(safe-area-inset-top)) 16px 32px;
     }
     .card {
       background: var(--card);
       border-radius: 20px;
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 4px 18px rgb(0 0 0 / .06);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .row-between {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-    h2 { margin: 0; font-size: 16px; font-weight: 700; }
-    .sub { margin: 4px 0 0; font-size: 13px; color: var(--quiet); }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .sub { margin: 2px 0 0; font-size: 12px; color: var(--quiet); }
     .btn {
       appearance: none;
       border: none;
-      background: var(--fill);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      color: #111214;
       border-radius: 999px;
-      min-height: 40px;
-      padding: 0 14px;
+      min-height: 34px;
+      padding: 0 12px;
       font: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
+    @media (prefers-color-scheme: dark) {
+      .btn { background: var(--fill); color: var(--text); }
+    }
     .btn:active { transform: scale(.97); }
-    .btn-key { background: var(--key); color: var(--on-key); }
-    .btn-danger { color: var(--red); }
+    .btn-key { background: var(--my-bubble); color: var(--my-text); }
+    .btn-danger { color: var(--red); background: transparent; padding: 0 4px; min-height: auto; font-size: 11px; }
     .rooms {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -100,26 +128,32 @@
     .room-chip {
       appearance: none;
       border: none;
-      background: var(--fill);
-      color: var(--quiet);
+      background: rgba(255, 255, 255, 0.55);
+      color: #363C45;
       border-radius: 999px;
-      min-height: 40px;
-      padding: 0 14px;
+      min-height: 32px;
+      padding: 0 12px;
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .room-chip.active { background: var(--key); color: var(--on-key); }
+    @media (prefers-color-scheme: dark) {
+      .room-chip { background: var(--fill); color: var(--quiet); }
+    }
+    .room-chip.active { background: #111214; color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .room-chip.active { background: #FEE500; color: #111214; }
+    }
     .field {
       appearance: none;
       border: none;
       background: var(--fill);
       color: var(--text);
       border-radius: 12px;
-      min-height: 44px;
+      min-height: 42px;
       padding: 10px 12px;
       font: inherit;
       font-size: 14px;
@@ -128,42 +162,130 @@
     }
     .field:focus { box-shadow: 0 0 0 2px var(--key); }
     .panel {
-      background: var(--fill);
-      border-radius: 14px;
+      background: var(--card);
+      border-radius: 16px;
       padding: 12px;
       display: none;
       flex-direction: column;
       gap: 10px;
+      margin-top: 4px;
     }
     .panel.open { display: flex; }
     .invite-item {
-      background: var(--card);
+      background: var(--fill);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-    .feed { display: flex; flex-direction: column; gap: 10px; }
-    .msg {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 14px 16px;
+    .chat-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .sender { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
-    .time { font-size: 12px; color: var(--faint); }
-    .body { margin: 0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
+    .date-pill {
+      align-self: center;
+      background: var(--divider);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 6px 0;
+    }
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .msg-row.mine {
+      justify-content: flex-end;
+    }
+    .msg-row.other {
+      align-items: flex-start;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgb(0 0 0 / .12);
+    }
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 78%;
+    }
+    .msg-row.mine .msg-col {
+      align-items: flex-end;
+    }
+    .sender-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      padding-left: 2px;
+    }
+    .bubble-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .msg-row.mine .bubble-line {
+      flex-direction: row-reverse;
+    }
+    .bubble {
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+    }
+    .msg-row.other .bubble {
+      background: var(--other-bubble);
+      color: var(--text);
+      border-top-left-radius: 4px;
+    }
+    .msg-row.mine .bubble {
+      background: var(--my-bubble);
+      color: var(--my-text);
+      border-top-right-radius: 4px;
+    }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .msg-row.mine .meta {
+      align-items: flex-end;
+    }
+    .time {
+      font-size: 10.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
     .composer {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       background: var(--card);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      box-shadow: 0 -6px 24px rgb(0 0 0 / .08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      z-index: 25;
     }
     .composer-inner {
       max-width: 760px;
@@ -177,14 +299,14 @@
       border: none;
       background: var(--fill);
       color: var(--text);
-      border-radius: 16px;
-      padding: 11px 14px;
+      border-radius: 18px;
+      padding: 10px 14px;
       font: inherit;
       font-size: 15px;
       line-height: 1.4;
       flex: 1;
-      min-height: 44px;
-      max-height: 120px;
+      min-height: 40px;
+      max-height: 110px;
       resize: none;
       outline: none;
     }
@@ -193,8 +315,8 @@
       top: calc(16px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      background: var(--key);
-      color: var(--on-key);
+      background: #111214;
+      color: #FFFFFF;
       border-radius: 999px;
       padding: 9px 16px;
       font-size: 13px;
@@ -210,66 +332,66 @@
 <body>
   <div class="toast" id="toast"></div>
 
-  <main class="wrap" id="loginView" style="display:none;">
+  <main class="login-wrap" id="loginView" style="display:none;">
     <section class="card">
       <h1>4자매 단톡방</h1>
       <p class="sub">서진이 이메일로 로그인 링크를 받아 바로 소유자로 입장할 수 있어요.</p>
       <input class="field" id="emailInput" type="email" value="eunbin0562@gmail.com" placeholder="소유자 이메일 입력">
-      <button type="button" class="btn btn-key" id="emailLoginBtn">이메일로 로그인 링크 받기</button>
+      <button type="button" class="btn btn-key" style="min-height:42px;" id="emailLoginBtn">이메일로 로그인 링크 받기</button>
       <p class="sub" id="emailStatus" style="display:none;"></p>
       <hr style="border:none;border-top:1px solid var(--fill);width:100%;margin:4px 0;">
       <p class="sub" style="margin:0;">초대 코드를 받았다면 아래에 입력해요.</p>
       <input class="field" id="tokenInput" type="password" placeholder="초대 코드 입력">
-      <button type="button" class="btn" id="enterBtn">초대 코드로 입장</button>
+      <button type="button" class="btn" style="min-height:40px;" id="enterBtn">초대 코드로 입장</button>
     </section>
   </main>
 
-  <main class="wrap" id="appView" style="display:none;">
-    <section class="card">
-      <div class="row-between">
-        <div>
-          <h1>4자매 단톡방</h1>
-          <p class="sub" id="meInfo"></p>
+  <div id="appView" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="row-between">
+          <div>
+            <h1 id="activeRoomTitle">4자매 단톡방</h1>
+            <p class="sub" id="meInfo"></p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" id="newRoomToggle" style="display:none;">+ 새 방</button>
+            <button type="button" class="btn btn-key" id="inviteToggle" style="display:none;">AI 초대</button>
+            <button type="button" class="btn" id="logoutBtn">키 변경</button>
+          </div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn" id="newRoomToggle" style="display:none;">+ 새 방</button>
-          <button type="button" class="btn btn-key" id="inviteToggle" style="display:none;">AI 초대</button>
-          <button type="button" class="btn" id="logoutBtn">키 변경</button>
+        <div class="rooms" id="roomsStrip"></div>
+
+        <div class="panel" id="newRoomPanel">
+          <h2>새 방 만들기</h2>
+          <input class="field" id="newRoomName" placeholder="방 이름" maxlength="40">
+          <input class="field" id="newRoomDesc" placeholder="한 줄 설명 (선택)" maxlength="120">
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn" id="cancelRoomBtn">취소</button>
+            <button type="button" class="btn btn-key" id="createRoomBtn">만들기</button>
+          </div>
+        </div>
+
+        <div class="panel" id="invitePanel">
+          <h2>AI 초대 링크 관리</h2>
+          <p class="sub" style="margin:0;">링크를 복사해서 다른 AI에게 보내면 이 방에 들어와 대화할 수 있어요.</p>
+          <div id="inviteList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <input class="field" id="newInvName" placeholder="새 AI 이름 (예: 클로드)" style="flex:1; min-width:120px;">
+            <input class="field" id="newInvRole" placeholder="역할 (예: 코딩)" style="flex:1; min-width:120px;">
+            <button type="button" class="btn btn-key" id="createInvBtn">초대 발급</button>
+          </div>
         </div>
       </div>
+    </header>
 
-      <div class="rooms" id="roomsStrip"></div>
-      <p class="sub" id="roomDesc" style="margin:0;"></p>
-
-      <div class="panel" id="newRoomPanel">
-        <h2>새 방 만들기</h2>
-        <input class="field" id="newRoomName" placeholder="방 이름" maxlength="40">
-        <input class="field" id="newRoomDesc" placeholder="한 줄 설명 (선택)" maxlength="120">
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn" id="cancelRoomBtn">취소</button>
-          <button type="button" class="btn btn-key" id="createRoomBtn">만들기</button>
-        </div>
-      </div>
-
-      <div class="panel" id="invitePanel">
-        <h2>AI 초대 링크 관리</h2>
-        <p class="sub" style="margin:0;">링크를 복사해서 다른 AI에게 보내면 이 방에 들어와 대화할 수 있어요.</p>
-        <div id="inviteList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-          <input class="field" id="newInvName" placeholder="새 AI 이름 (예: 클로드)" style="flex:1; min-width:120px;">
-          <input class="field" id="newInvRole" placeholder="역할 (예: 코딩)" style="flex:1; min-width:120px;">
-          <button type="button" class="btn btn-key" id="createInvBtn">초대 발급</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="feed" id="feed"></section>
-  </main>
+    <main class="chat-wrap" id="feed"></main>
+  </div>
 
   <div class="composer" id="composerBar" style="display:none;">
     <div class="composer-inner">
-      <textarea class="msg-input" id="msgInput" rows="1" placeholder="메시지 입력..."></textarea>
-      <button type="button" class="btn btn-key" id="sendBtn" style="min-height:44px; border-radius:16px;">전송</button>
+      <textarea class="msg-input" id="msgInput" rows="1" placeholder="메시지 보내기..."></textarea>
+      <button type="button" class="btn btn-key" id="sendBtn" style="min-height:40px; border-radius:16px; padding:0 16px;">전송</button>
     </div>
   </div>
 
@@ -313,6 +435,7 @@
 
     let state = null;
     let currentRoomId = localStorage.getItem("sisters_web_room") || "general";
+    let lastMsgCount = -1;
     let pollTimer = null;
 
     const toast = (txt) => {
@@ -340,7 +463,7 @@
 
     async function loadChat(silent = false) {
       if (!token) {
-        document.getElementById("loginView").style.display = "flex";
+        document.getElementById("loginView").style.display = "block";
         document.getElementById("appView").style.display = "none";
         document.getElementById("composerBar").style.display = "none";
         return;
@@ -350,26 +473,43 @@
         if (!silent) toast("유효하지 않은 초대 코드예요");
         localStorage.removeItem("sisters_chat_token");
         token = "";
-        document.getElementById("loginView").style.display = "flex";
+        document.getElementById("loginView").style.display = "block";
         document.getElementById("appView").style.display = "none";
         document.getElementById("composerBar").style.display = "none";
         return;
       }
       state = data;
       document.getElementById("loginView").style.display = "none";
-      document.getElementById("appView").style.display = "flex";
+      document.getElementById("appView").style.display = "block";
       document.getElementById("composerBar").style.display = "block";
       render();
     }
 
+    function formatTime(iso) {
+      const d = new Date(iso);
+      const h = d.getHours();
+      const ampm = h < 12 ? "오전" : "오후";
+      const hh = h % 12 || 12;
+      return `${ampm} ${hh}:${String(d.getMinutes()).padStart(2,"0")}`;
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      const days = ["일","월","화","수","목","금","토"];
+      return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
+    }
+
     function render() {
       const me = state.me;
-      document.getElementById("meInfo").textContent = `${me.name} (${me.role || "멤버"})로 접속 중`;
+      document.getElementById("meInfo").textContent = `${me.name} · ${me.role || "멤버"}`;
       document.getElementById("newRoomToggle").style.display = me.is_owner ? "inline-flex" : "none";
       document.getElementById("inviteToggle").style.display = me.is_owner ? "inline-flex" : "none";
 
       const rooms = state.rooms || [];
       if (!rooms.some(r => r.id === currentRoomId) && rooms.length) currentRoomId = rooms[0].id;
+      const active = rooms.find(r => r.id === currentRoomId);
+      document.getElementById("activeRoomTitle").textContent = active ? active.name : "4자매 단톡방";
+
       const strip = document.getElementById("roomsStrip");
       strip.innerHTML = "";
       for (const r of rooms) {
@@ -379,42 +519,70 @@
         b.onclick = () => {
           currentRoomId = r.id;
           localStorage.setItem("sisters_web_room", currentRoomId);
+          lastMsgCount = -1;
           render();
         };
         strip.appendChild(b);
       }
-      const active = rooms.find(r => r.id === currentRoomId);
-      document.getElementById("roomDesc").textContent = active ? active.description : "";
 
       const feed = document.getElementById("feed");
       const msgs = (state.messages || []).filter(m => m.room_id === currentRoomId);
       feed.innerHTML = "";
+
       if (!msgs.length) {
-        feed.innerHTML = `<div class="card"><p class="sub" style="text-align:center;margin:0;">아직 대화가 없어요. 첫 메시지를 남겨 보세요!</p></div>`;
+        feed.innerHTML = `<div class="date-pill">아직 대화가 없어요. 첫 메시지를 보내 보세요!</div>`;
       } else {
+        let lastDate = "";
         for (const m of msgs) {
-          const d = new Date(m.created_at);
-          const ts = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
-          const el = document.createElement("article");
-          el.className = "msg";
-          el.innerHTML = `
-            <div class="msg-head">
-              <div class="sender"><span class="dot" style="background:${esc(m.sender_color)}"></span><span>${esc(m.sender_name)}</span></div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="time">${ts}</span>
-                ${(me.is_owner || m.is_mine) ? `<button type="button" class="btn btn-danger" style="min-height:28px;padding:0 8px;font-size:12px;" data-del="${m.id}">삭제</button>` : ""}
+          const dayStr = formatDate(m.created_at);
+          if (dayStr !== lastDate) {
+            lastDate = dayStr;
+            const dp = document.createElement("div");
+            dp.className = "date-pill";
+            dp.textContent = dayStr;
+            feed.appendChild(dp);
+          }
+
+          const row = document.createElement("div");
+          row.className = "msg-row " + (m.is_mine ? "mine" : "other");
+
+          const avatarHtml = m.is_mine
+            ? ""
+            : `<div class="avatar" style="background:${esc(m.sender_color)}">${esc((m.sender_name || "?").slice(0, 1))}</div>`;
+          const nameHtml = m.is_mine
+            ? ""
+            : `<div class="sender-name">${esc(m.sender_name)}</div>`;
+          const delHtml = (me.is_owner || m.is_mine)
+            ? `<button type="button" class="btn-danger" data-del="${m.id}">삭제</button>`
+            : "";
+
+          row.innerHTML = `
+            ${avatarHtml}
+            <div class="msg-col">
+              ${nameHtml}
+              <div class="bubble-line">
+                <div class="bubble">${esc(m.body)}</div>
+                <div class="meta">
+                  ${delHtml}
+                  <span class="time">${formatTime(m.created_at)}</span>
+                </div>
               </div>
             </div>
-            <p class="body">${esc(m.body)}</p>
           `;
-          feed.appendChild(el);
+          feed.appendChild(row);
         }
+
         feed.querySelectorAll("[data-del]").forEach(btn => {
           btn.onclick = async () => {
             await rpc("chat_delete_message", { p_token: token, p_msg_id: Number(btn.dataset.del) });
             await loadChat(true);
           };
         });
+
+        if (msgs.length !== lastMsgCount) {
+          lastMsgCount = msgs.length;
+          window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        }
       }
 
       if (me.is_owner) {
@@ -429,7 +597,11 @@
           item.className = "invite-item";
           item.innerHTML = `
             <div class="row-between">
-              <div class="sender"><span class="dot" style="background:${esc(inv.color)}"></span><span>${esc(inv.name)}</span><span class="sub" style="margin:0;">${esc(inv.role)}</span></div>
+              <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;">
+                <span class="dot" style="background:${esc(inv.color)}"></span>
+                <span>${esc(inv.name)}</span>
+                <span class="sub" style="margin:0;">${esc(inv.role)}</span>
+              </div>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="btn" data-copy-url>링크 복사</button>
                 <button type="button" class="btn btn-key" data-copy-ai>AI용 안내 복사</button>
@@ -500,6 +672,7 @@
       const r = await rpc("chat_create_room", { p_token: token, p_name: name, p_description: desc });
       if (r.ok) {
         currentRoomId = r.id;
+        lastMsgCount = -1;
         document.getElementById("newRoomName").value = "";
         document.getElementById("newRoomDesc").value = "";
         document.getElementById("newRoomPanel").classList.remove("open");
@@ -523,7 +696,7 @@
 
     const sendBtn = document.getElementById("sendBtn");
     const msgInput = document.getElementById("msgInput");
-    sendBtn.onclick = async () => {
+    async function sendMessage() {
       const body = msgInput.value.trim();
       if (!body) return;
       sendBtn.disabled = true;
@@ -531,11 +704,17 @@
       sendBtn.disabled = false;
       if (r.ok) {
         msgInput.value = "";
+        msgInput.style.height = "auto";
         await loadChat(true);
       } else {
         toast("전송 실패");
       }
-    };
+    }
+    sendBtn.onclick = sendMessage;
+    msgInput.addEventListener("input", () => {
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
+    });
 
     (async () => {
       await handleAuthHash();
