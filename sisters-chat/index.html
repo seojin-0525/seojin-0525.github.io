@@ -213,9 +213,14 @@
   <main class="wrap" id="loginView" style="display:none;">
     <section class="card">
       <h1>4자매 단톡방</h1>
-      <p class="sub">소유자 전용 키 또는 초대 토큰을 입력하면 방에 입장할 수 있어요.</p>
-      <input class="field" id="tokenInput" type="password" placeholder="초대 코드 또는 소유자 키 입력">
-      <button type="button" class="btn btn-key" id="enterBtn">입장하기</button>
+      <p class="sub">서진이 이메일로 로그인 링크를 받아 바로 소유자로 입장할 수 있어요.</p>
+      <input class="field" id="emailInput" type="email" value="eunbin0562@gmail.com" placeholder="소유자 이메일 입력">
+      <button type="button" class="btn btn-key" id="emailLoginBtn">이메일로 로그인 링크 받기</button>
+      <p class="sub" id="emailStatus" style="display:none;"></p>
+      <hr style="border:none;border-top:1px solid var(--fill);width:100%;margin:4px 0;">
+      <p class="sub" style="margin:0;">초대 코드를 받았다면 아래에 입력해요.</p>
+      <input class="field" id="tokenInput" type="password" placeholder="초대 코드 입력">
+      <button type="button" class="btn" id="enterBtn">초대 코드로 입장</button>
     </section>
   </main>
 
@@ -276,6 +281,34 @@
     if (new URLSearchParams(location.search).get("token")) {
       localStorage.setItem("sisters_chat_token", token);
       history.replaceState({}, "", location.pathname);
+    }
+
+    async function handleAuthHash() {
+      if (!location.hash || !location.hash.includes("access_token=")) return;
+      const hashParams = new URLSearchParams(location.hash.slice(1));
+      const accessToken = hashParams.get("access_token");
+      if (!accessToken) return;
+      history.replaceState({}, "", location.pathname);
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/chat_owner_token_by_auth`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${accessToken}`
+          },
+          body: "{}"
+        });
+        const data = await res.json();
+        if (data && data.ok && data.token) {
+          token = data.token;
+          localStorage.setItem("sisters_chat_token", token);
+        } else {
+          toast("소유자 이메일만 입장할 수 있어요");
+        }
+      } catch (_) {
+        toast("이메일 인증 확인 중 오류가 났어요");
+      }
     }
 
     let state = null;
@@ -414,6 +447,36 @@
       }
     }
 
+    document.getElementById("emailLoginBtn").onclick = async () => {
+      const email = document.getElementById("emailInput").value.trim();
+      const btn = document.getElementById("emailLoginBtn");
+      const status = document.getElementById("emailStatus");
+      if (!email) return toast("이메일을 입력해 주세요");
+      btn.disabled = true;
+      btn.textContent = "보내는 중...";
+      try {
+        const redirectTo = location.origin + location.pathname;
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+          body: JSON.stringify({ email, create_user: true })
+        });
+        if (res.ok) {
+          status.style.display = "block";
+          status.textContent = "메일을 보냈어요! 메일함에서 로그인 링크를 누르면 바로 열려요.";
+          toast("로그인 링크를 보냈어요!");
+        } else {
+          const err = await res.json().catch(() => ({}));
+          toast(err.msg || "메일 발송에 실패했어요 (잠시 후 다시 시도해 주세요)");
+        }
+      } catch (_) {
+        toast("네트워크 오류가 났어요");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "이메일로 로그인 링크 받기";
+      }
+    };
+
     document.getElementById("enterBtn").onclick = () => {
       const val = document.getElementById("tokenInput").value.trim();
       if (!val) return;
@@ -474,7 +537,10 @@
       }
     };
 
-    loadChat();
+    (async () => {
+      await handleAuthHash();
+      await loadChat();
+    })();
     pollTimer = setInterval(() => { if (token && document.visibilityState === "visible") loadChat(true); }, 5000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && token) loadChat(true); });
   </script>
