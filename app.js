@@ -20,6 +20,9 @@
   /* 애플워치 심플·미니멀 60종 — 2026-12-15 공개, 2026-12-28까지 무료 · 12-29 10:00 부터 1,200원 */
   const WATCH2_FREE_END = Date.UTC(2026, 11, 29, 0, 59, 59); // 2026-12-29 09:59:59 KST
 
+  /* 손글씨 교정 연습지 4종 — 2026-12-31 23:59:59 KST 까지 무료 · 2027-01-01 부터 유료 */
+  const HAND_FREE_END = Date.UTC(2026, 11, 31, 14, 59, 59); // 2026-12-31 23:59:59 KST
+
   /* ── 템플릿 공개 시각 ─────────────────────────────────────────
      포스타입 예약 발행: 2026-11-30 ~ 12-14, 매일 17:00 · 18:00 두 편씩.
      1·2번만 11-30에 15시·16시로 당겨 올렸다.
@@ -163,14 +166,130 @@
   ];
 
   /* ── 디지털 굿즈 ──────────────────────────────────────────────
-     카톡 테마·배경화면 같은 손그림 굿즈. 노션 템플릿 진열대와 따로 보여 준다.
+     굿노트 다이어리·손글씨 연습지·카톡 테마·배경화면 같은 디지털 문구. 노션 템플릿 진열대와 따로 보여 준다.
      (배열 순서 = 진열 순서. 가장 앞이 첫 카드)
+     - 2027 굿노트 다이어리 3종 + 합본: 웜 크림·세이지 그린 2026-12-20 17:00 오픈(각 1,500원),
+       모노 그레이 12-21 17:00 오픈(1,500원), 3종 올인원 합본 12-21 18:00 오픈(3,500원)
+     - 손글씨 교정 연습지: 모음·자음 12-18, 문장 12-19, 전체 합본 12-20 18:00 오픈.
+       4종 모두 2026-12-31까지 무료 → 2027-01-01부터 모음·자음 500원 · 문장 700원 · 합본 1,200원
      - 겨울 동화 카톡 테마 3종: 2026-12-08 12:00 공개, 무료 기간 없이 상시 500원 (freeUntil 없음)
      - 단빵이 크리스마스 테마: 2026-12-02 19:00 공개 → 12-17까지 무료 → 12-18부터 500원
      - 폰 배경화면 3세트: 2026-12-04 01시 공개, 무료 기간 없이 상시 500원 (freeUntil 없음)
      - 애플워치 사진 페이스 20종: 2026-12-07 공개 → 12-20까지 무료 → 12-21부터 500원
      - 애플워치 심플·미니멀 60종: 2026-12-15 17시 공개 → 12-28까지 무료 → 12-29 10시부터 1,200원 */
   const GOODS = [
+    {
+      key: 'diary-2027-bundle',
+      tag: 'GoodNotes Diary · 3종 합본',
+      title: '2027 굿노트 다이어리 3종 올인원 합본',
+      desc: '웜 크림·세이지 그린·모노 그레이, 2027 굿노트 다이어리 세 가지를 한 번에 담은 올인원 합본이에요. 취향에 따라 골라 쓰거나 기분 전환용으로 나눠 써도 좋아요.',
+      points: ['웜 크림 · 세이지 그린 · 모노 그레이 3종 풀세트', '각 450쪽 하이퍼링크 PDF · PDF & ZIP', 'iPad 3:4 세로 · 구매 후 바로 내려받아요'],
+      publishAt: Date.parse('2026-12-21T18:00:00+09:00'),
+      price: 3500,
+      note: '3종 풀세트 · 구매 후 바로 내려받아요',
+      url: 'https://www.postype.com/@twenty06/post/23923680',
+      thumb: 'assets/goods/diary-2027-bundle-card.jpg',
+      alt: '2027 굿노트 다이어리 3종 올인원 합본 미리보기 — 웜 크림·세이지 그린·모노 그레이 표지',
+    },
+    {
+      key: 'diary-2027-mono',
+      tag: 'GoodNotes Diary · 450쪽 PDF',
+      title: '2027 굿노트 다이어리 — 모노 그레이',
+      desc: '블랙과 화이트만으로 정리한 모노 그레이 450쪽 하이퍼링크 다이어리예요. 표지에는 크게 적은 2027과 DAILY / SYSTEM 문구가 들어 있어요.',
+      points: ['450쪽 하이퍼링크 다이어리 · iPad 3:4 세로', '2027년 대한민국 공휴일 24일 반영', 'PDF 1개 + ZIP 1개 (같은 PDF · 표지 PNG · 사용안내.txt)'],
+      publishAt: Date.parse('2026-12-21T17:00:00+09:00'),
+      price: 1500,
+      note: '450쪽 하이퍼링크 PDF · 구매 후 바로 내려받아요',
+      url: 'https://www.postype.com/@twenty06/post/23923554',
+      thumb: 'assets/goods/diary-2027-mono-card.jpg',
+      alt: '2027 굿노트 다이어리 모노 그레이 표지 — MONO GRAY · 2027',
+    },
+    {
+      key: 'diary-2027-sage',
+      tag: 'GoodNotes Diary · 450쪽 PDF',
+      title: '2027 굿노트 다이어리 — 세이지 그린',
+      desc: '연한 세이지 초록 배경에 짙은 초록 라인과 글씨, 표지 양옆의 잎사귀 라인 아트가 들어간 450쪽 하이퍼링크 다이어리예요. 위쪽에는 좌우 여백을 남긴 둥근 초록 띠로 월 제목을 얹었어요.',
+      points: ['450쪽 · 하이퍼링크 9,099개 · 굿노트 목차(아웃라인) 85개', '2027년 대한민국 공휴일 24일 반영 · iPad 3:4 세로 (600×800pt)', 'PDF 1개 + ZIP 1개 (같은 PDF · 표지 PNG · 사용안내.txt)'],
+      publishAt: Date.parse('2026-12-20T17:00:00+09:00'),
+      price: 1500,
+      note: '450쪽 하이퍼링크 PDF · 구매 후 바로 내려받아요',
+      url: 'https://www.postype.com/@twenty06/post/23923459',
+      thumb: 'assets/goods/diary-2027-sage-card.jpg',
+      alt: '2027 굿노트 다이어리 세이지 그린 표지 — SAGE GREEN · 2027',
+    },
+    {
+      key: 'diary-2027-warm',
+      tag: 'GoodNotes Diary · 450쪽 PDF',
+      title: '2027 굿노트 다이어리 — 웜 크림',
+      desc: '크림빛 종이 위에 카라멜빛 갈색으로 글을 얹은 450쪽 하이퍼링크 다이어리예요. 달력의 날짜를 누르면 그날의 데일리가 열리고, 위쪽 월 탭과 아래쪽 메뉴로 어디서든 바로 이동해요.',
+      points: ['450쪽 · 하이퍼링크 9,099개 · 굿노트 목차(아웃라인) 85개', '2027년 대한민국 공휴일 24일 반영 · iPad 3:4 세로 (600×800pt)', 'PDF 1개 + ZIP 1개 (같은 PDF · 표지 PNG · 사용안내.txt)'],
+      publishAt: Date.parse('2026-12-20T17:00:00+09:00'),
+      price: 1500,
+      note: '450쪽 하이퍼링크 PDF · 구매 후 바로 내려받아요',
+      url: 'https://www.postype.com/@twenty06/post/23923372',
+      thumb: 'assets/goods/diary-2027-warm-card.jpg',
+      alt: '2027 굿노트 다이어리 웜 크림 표지 — WARM CREAM · 2027',
+    },
+    {
+      key: 'handwriting-bundle',
+      tag: 'Trace Sheet · PDF 24장',
+      title: '굿노트 손글씨 교정 연습지 전체 합본 24장',
+      desc: '자음 6장·모음 6장·문장 10장에 다꾸 보너스 2장을 더한 24장 합본이에요. 숫자·요일·시간·기호를 연습하는 다꾸 기본기와 3줄 일기·버킷리스트 페이지가 들어 있어요.',
+      points: ['PDF 24장 (자음 6p · 모음 6p · 문장 10p · 보너스 2p)', 'A4 세로 (210×297mm) · 굿노트·노타빌리티·플렉슬 호환', 'A4 인쇄해서 손으로 써도 좋아요'],
+      publishAt: Date.parse('2026-12-20T18:00:00+09:00'),
+      freeUntil: HAND_FREE_END,
+      freeLabel: '2026년 12월 31일까지 무료',
+      paidFrom: '2027년 1월 1일',
+      price: 1200,
+      url: 'https://www.postype.com/@twenty06/post/23823337',
+      thumb: 'assets/goods/handwriting-bundle-card.jpg',
+      alt: '굿노트 손글씨 교정 연습지 전체 합본 24장 표지 — 자음·모음·문장 22장 + 보너스 2장',
+    },
+    {
+      key: 'handwriting-sentences',
+      tag: 'Trace Sheet · PDF 10장',
+      title: '굿노트 손글씨 교정 연습지 문장편 10장',
+      desc: '애국가 1~4절과 윤동주 시인의 「서시」·「별 헤는 밤」 발췌, 새해 다짐 문장과 모눈·400자 원고지까지 — 긴 문장을 끝까지 반듯하게 쓰는 10장이에요.',
+      points: ['PDF 10장 · A4 세로 (210×297mm)', '애국가 1~4절 · 시 필사 · 새해 다짐 · 원고지', '굿노트·노타빌리티·플렉슬 호환'],
+      publishAt: Date.parse('2026-12-19T17:00:00+09:00'),
+      freeUntil: HAND_FREE_END,
+      freeLabel: '2026년 12월 31일까지 무료',
+      paidFrom: '2027년 1월 1일',
+      price: 700,
+      url: 'https://www.postype.com/@twenty06/post/23823317',
+      thumb: 'assets/goods/handwriting-sentences-card.jpg',
+      alt: '굿노트 손글씨 교정 연습지 문장편 10장 표지 — 애국가·시 필사·새해 다짐',
+    },
+    {
+      key: 'handwriting-consonants',
+      tag: 'Trace Sheet · PDF 6장',
+      title: '굿노트 손글씨 교정 연습지 자음편 6장',
+      desc: '가로획 각도부터 기본 자음 14자와 쌍자음 5자, 받침과 겹받침까지 — 글자의 왼쪽과 위쪽을 잡아 주는 자음을 연습하는 6장이에요.',
+      points: ['PDF 6장 · A4 세로 (210×297mm)', '기본 자음 14자 · 쌍자음 5자 · 받침 · 겹받침', '굿노트·노타빌리티·플렉슬 호환'],
+      publishAt: Date.parse('2026-12-18T18:00:00+09:00'),
+      freeUntil: HAND_FREE_END,
+      freeLabel: '2026년 12월 31일까지 무료',
+      paidFrom: '2027년 1월 1일',
+      price: 500,
+      url: 'https://www.postype.com/@twenty06/post/23823291',
+      thumb: 'assets/goods/handwriting-consonants-card.jpg',
+      alt: '굿노트 손글씨 교정 연습지 자음편 6장 표지 — 자음 19자·받침과 겹받침',
+    },
+    {
+      key: 'handwriting-vowels',
+      tag: 'Trace Sheet · PDF 6장',
+      title: '굿노트 손글씨 교정 연습지 모음편 6장',
+      desc: '한글 모음 21자를 세로획의 위아래 끝을 맞추고 가로획을 살짝 올려 쓰는 감각부터 익히는 6장이에요.',
+      points: ['PDF 6장 · A4 세로 (210×297mm)', '한글 모음 21자 · 이중모음 · 모음별 낱말', '굿노트·노타빌리티·플렉슬 호환'],
+      publishAt: Date.parse('2026-12-18T17:00:00+09:00'),
+      freeUntil: HAND_FREE_END,
+      freeLabel: '2026년 12월 31일까지 무료',
+      paidFrom: '2027년 1월 1일',
+      price: 500,
+      url: 'https://www.postype.com/@twenty06/post/23823242',
+      thumb: 'assets/goods/handwriting-vowels-card.jpg',
+      alt: '굿노트 손글씨 교정 연습지 모음편 6장 표지 — 한글 모음 21자',
+    },
     {
       key: 'winter-tales-theme',
       tag: 'KakaoTalk Theme · iOS 3종',
@@ -633,7 +752,7 @@
     if (statLive) statLive.innerHTML = `${live.length}<span>종</span>`;
     const statFree = $('#stat-free');
     if (statFree) {
-      statFree.innerHTML = isFreeOpen() ? '무료<span>~12/14</span>' : '500<span>원</span>';
+      statFree.innerHTML = isFreeOpen() ? '무료<span>~12/14</span>' : '500<span>원부터</span>';
     }
 
     // 무료 D-day
@@ -659,6 +778,10 @@
         xmasDday.textContent = left <= 0 ? 'D-DAY' : `D-${left}`;
       }
     }
+
+    // 손글씨 교정 연습지 무료 안내 — 무료 기간이 끝나면 배지에서 내린다
+    const hwPromo = $('#promo-handwriting');
+    if (hwPromo && Date.now() > HAND_FREE_END) hwPromo.remove();
 
     renderGoods();
     renderBundles();
