@@ -315,8 +315,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 1.75;
   color: var(--ink-2);
   letter-spacing: -0.012em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .hero__sub strong { font-weight: 700; color: var(--terra-d); }
+
+/* 한글은 단어 중간에서 줄이 끊기지 않게 한다 (2026-12-20) */
+.section__desc, .step__desc, .good__desc, .good__points li, .soon p, .coming__desc, .bundles__note, .promo { word-break: keep-all; overflow-wrap: anywhere; }
 
 .promo {
   display: inline-flex;
